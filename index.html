@@ -134,7 +134,8 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .hstats div{background:var(--soft);border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .hstats b{display:block;font-family:"Playfair Display SC",Georgia,serif;font-size:clamp(20px,2.2vw,26px);color:var(--red);white-space:nowrap}
 .hart{margin:0}
-.hart svg{width:100%;height:auto;display:block}
+.hart{background:#fbf1e1;border-radius:28px;padding:5% 6%;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.hart img{width:100%;height:auto;display:block}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:22px}
 .mi{padding:16px 0;border-bottom:1px dashed var(--line);display:grid;gap:4px}
 .mi .ln{display:flex;align-items:baseline;gap:8px}
@@ -271,7 +272,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap">
 <a class="brand" href="#top" aria-label="SIIDBAO home">SIIDBAO</a>
-<a href="#menu">Tonight's menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#how">How it works</a><a href="#model">Business model</a><a href="#plan">Roadmap</a><a href="#team">Team</a><a href="#risk">Risks</a>
+<a href="#menu">Tonight's menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#how">How it works</a><a href="#model">Business model</a><a href="#plan">Roadmap</a>
 </div></nav>
 
 <header class="hero band" id="top">
@@ -285,66 +286,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#map">Shops near NCU</a></div>
 <div class="hstats"><div><b>40–70%</b>off the original price</div><div><b>NT$59–129</b>Surprise Bag tiers</div><div><b>20%</b>commission, only on sales</div></div>
 </div>
-<figure class="hart"><svg viewBox="0 0 600 540" role="img" aria-label="Illustration: baos in a bamboo steamer with bread, a bento box and coffee">
-<defs>
-<radialGradient id="bg1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1d6a8"/></radialGradient>
-<radialGradient id="st1" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ecc17a"/><stop offset="1" stop-color="#c98d3f"/></radialGradient>
-<linearGradient id="cr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2ad4e"/><stop offset="1" stop-color="#c46d1c"/></linearGradient>
-<path id="pl" d="M0 -6C10 -18 22 -30 40 -40" stroke="#e3c08c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<g id="bao"><circle cx="9" cy="12" r="62" fill="#3b0a0a" opacity=".22"/><circle r="62" fill="url(#bg1)"/><use href="#pl"/><use href="#pl" transform="rotate(60)"/><use href="#pl" transform="rotate(120)"/><use href="#pl" transform="rotate(180)"/><use href="#pl" transform="rotate(240)"/><use href="#pl" transform="rotate(300)"/><circle r="10" fill="#ebcd9a"/><ellipse cx="-24" cy="-26" rx="16" ry="9" fill="#fff" opacity=".7" transform="rotate(-35 -24 -26)"/></g>
-<path id="lf" d="M0 0C6-14 22-18 34-14 28-2 14 6 0 0z"/>
-</defs>
-<circle cx="300" cy="270" r="250" fill="#dc2626"/>
-<circle cx="300" cy="270" r="250" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-dasharray="2 18"/>
-<circle cx="318" cy="292" r="172" fill="#3b0a0a" opacity=".25"/>
-<circle cx="300" cy="270" r="172" fill="url(#st1)"/>
-<circle cx="300" cy="270" r="156" fill="#e2b062" stroke="#b37733" stroke-width="5"/>
-<circle cx="300" cy="270" r="136" fill="none" stroke="#c99247" stroke-width="2" stroke-dasharray="8 6"/>
-<circle cx="300" cy="270" r="112" fill="none" stroke="#c99247" stroke-width="2" stroke-dasharray="8 6"/>
-<use href="#bao" transform="translate(245 222)"/>
-<use href="#bao" transform="translate(362 236)"/>
-<use href="#bao" transform="translate(296 334)"/>
-<g transform="translate(362 236)"><path d="M0-10V-48" stroke="#15803d" stroke-width="6" stroke-linecap="round"/><use href="#lf" transform="translate(0 -40) scale(-1 1) rotate(10)" fill="#2f9a57"/><use href="#lf" transform="translate(0 -46) rotate(-10)" fill="#5fc98a"/></g>
-<g transform="translate(110 420) rotate(-22)">
-<ellipse cx="6" cy="34" rx="96" ry="18" fill="#3b0a0a" opacity=".25"/>
-<ellipse cx="-74" cy="6" rx="22" ry="15" fill="url(#cr1)" transform="rotate(-30 -74 6)"/>
-<ellipse cx="74" cy="6" rx="22" ry="15" fill="url(#cr1)" transform="rotate(30 74 6)"/>
-<ellipse cx="-44" cy="-4" rx="30" ry="24" fill="url(#cr1)" transform="rotate(-18 -44 -4)"/>
-<ellipse cx="44" cy="-4" rx="30" ry="24" fill="url(#cr1)" transform="rotate(18 44 -4)"/>
-<ellipse cx="0" cy="-10" rx="36" ry="32" fill="url(#cr1)"/>
-<path d="M-14-36q8 26 0 50M14-36q-8 26 0 50M-52-22q10 16 4 34M52-22q-10 16-4 34" stroke="#9a4f12" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-<ellipse cx="-8" cy="-26" rx="14" ry="6" fill="#ffd89a" opacity=".7"/>
-</g>
-<g transform="translate(494 112)">
-<circle cx="8" cy="10" r="62" fill="#3b0a0a" opacity=".22"/>
-<circle r="62" fill="#fffaf3"/><circle r="50" fill="none" stroke="#f0dcc4" stroke-width="2"/>
-<rect x="30" y="-10" width="34" height="20" rx="10" fill="#fffaf3" stroke="#e6cfb2" stroke-width="3"/>
-<circle r="40" fill="#fffaf3" stroke="#e6cfb2" stroke-width="3"/>
-<circle r="31" fill="#6b3a1e"/><circle r="31" fill="none" stroke="#a8673a" stroke-width="5"/>
-<path d="M-10-4c6-10 14-10 20 0-6 8-14 8-20 0z" fill="#e9c8a0" opacity=".9"/>
-</g>
-<g transform="translate(468 430) rotate(10)">
-<rect x="-84" y="-54" width="180" height="122" rx="18" fill="#3b0a0a" opacity=".25"/>
-<rect x="-94" y="-66" width="180" height="122" rx="18" fill="#241413"/>
-<rect x="-84" y="-56" width="86" height="102" rx="10" fill="#fffdf7"/>
-<g fill="#241413"><ellipse cx="-62" cy="-30" rx="2.5" ry="1.5"/><ellipse cx="-40" cy="-12" rx="2.5" ry="1.5"/><ellipse cx="-20" cy="-38" rx="2.5" ry="1.5"/><ellipse cx="-56" cy="10" rx="2.5" ry="1.5"/><ellipse cx="-28" cy="24" rx="2.5" ry="1.5"/></g>
-<circle cx="-42" cy="-8" r="9" fill="#dc2626"/>
-<rect x="10" y="-56" width="66" height="46" rx="10" fill="#facc15"/>
-<path d="M18-42h50M18-28h50" stroke="#e0a800" stroke-width="3"/>
-<rect x="10" y="-2" width="66" height="48" rx="10" fill="#15803d"/>
-<use href="#lf" transform="translate(18 30) rotate(-20)" fill="#4ade80"/><use href="#lf" transform="translate(40 18) rotate(-40)" fill="#86efac"/>
-</g>
-<g transform="translate(112 96) rotate(-10)">
-<rect x="-6" y="-2" width="150" height="80" rx="12" fill="#3b0a0a" opacity=".2"/>
-<path d="M0 0h140v74H0l-18-37z" fill="#fffaf3"/>
-<circle cx="-2" cy="37" r="6" fill="#dc2626"/>
-<text x="70" y="38" text-anchor="middle" font-family="Playfair Display SC, Georgia, serif" font-weight="700" font-size="32" fill="#dc2626">NT$89</text>
-<text x="70" y="62" text-anchor="middle" font-family="Karla, sans-serif" font-weight="700" font-size="15" fill="#7c4a3a">Surprise Bag</text>
-</g>
-<use href="#lf" transform="translate(60 260) rotate(30)" fill="#fbbf24"/>
-<use href="#lf" transform="translate(548 300) rotate(160)" fill="#fbbf24"/>
-<use href="#lf" transform="translate(250 34) rotate(-20)" fill="#fde68a"/>
-</svg></figure>
+<figure class="hart"><img src="logo.png" width="1000" height="718" alt="SIIDBAO logo: a treasure box holding bread and a seedling, with the tagline Rescue · Discover · Grow"></figure>
 </div>
 </header>
 
@@ -500,24 +442,6 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <div class="stage s2"><h3>Growth</h3><ul><li>Native iOS / Android app</li><li>Featured listings</li><li>Part-time developer; merchant success associate past 50 shops</li></ul></div>
 <div class="stage s3"><h3>Later</h3><ul><li>Second campus with a local city lead</li><li>Pickup points near dorms</li><li>Data dashboards and sustainability reports</li></ul></div>
 </div>
-</div>
-</section>
-
-<section class="band alt" id="team">
-<div class="wrap">
-<h2>Four founders, one function each</h2>
-<div class="g4" style="margin-top:18px" id="roles"></div>
-<div style="margin-top:16px">
-<div class="box"><h3>Key partners</h3><div class="tags"><span>Local shops</span><span>NCU student affairs</span><span>NCU sustainability office</span><span>LINE Pay · JKOPay</span><span>Food banks · community fridges</span><span>Tree-planting NGO</span><span>Insurance provider</span><span>U-start incubator</span></div></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="risk">
-<div class="wrap">
-<h2>Main risks and how we handle them</h2>
-<div class="chips" id="rchips"></div>
-<div class="risk" id="rlist"></div>
 </div>
 </section>
 
@@ -695,28 +619,10 @@ const FLOW=[['List','Before the daily cutoff (e.g. 15:00), the merchant posts ex
 ['Review & learn','The consumer rates the order and earns Seed points. The platform records meals saved, sell-through and pickup rates.','Marketing / data','Mkt']];
 $('#flow').innerHTML=FLOW.map(([a,b,c,d],i)=>`<div class="box"><b>${i+1}. ${a}</b><p>${b}</p><span class="pill p-${d}">${c}</span></div>`).join('');
 
-/* team, partners, integration, risks */
-$('#roles').innerHTML=[['CEO / Business development','Strategy, merchant partnerships, funding applications, university relations','Active merchants, funding secured'],
-['Product & technology lead','Platform development, matching logic, payment integration, data','Platform uptime, order conversion'],
-['Marketing & community lead','Brand, social media, ambassadors, user retention','New users, repeat purchase rate'],
-['Operations & food safety lead','Merchant onboarding, food safety checks, customer service, leftover donations','Sell-through, pickup and complaint rates']]
-.map(([a,b,c])=>`<div class="box"><h3>${a}</h3><p style="font-size:15px">${b}</p><div class="meta"><b>KPIs:</b> ${c}</div></div>`).join('');
-const RISKS=[['Food safety','食品安全風險','Foodborne illness, legal liability, reputational damage','Verify merchants, monitor expiry dates, food safety protocols, liability insurance','High'],
-['Insufficient merchant participation','商家參與不足','Limited product availability and food supply','Free registration, simple listing, show the financial benefit of reducing waste','High'],
-['Low consumer adoption','消費者使用率不足','Low transaction volume and revenue','Campus marketing, referral programs, introductory discounts','High'],
-['Financial','財務風險','Cash shortages and operating losses','Emergency cash reserves, cash-flow monitoring, cost control','High'],
-['Supply-demand imbalance','供需失衡','Unsold food and low transaction efficiency','Real-time inventory, location-based alerts, dynamic pricing','Medium'],
-['Technical','技術風險','Downtime, failed transactions, data loss','Regular testing, cloud backups, stronger cybersecurity','Medium'],
-['Competition','市場競爭風險','Loss of customers and merchant partners','Localised service, exclusive partnerships, better user experience','Medium'],
-['Reputation','商譽風險','Negative reviews and declining trust','Review system, complaint procedure, refund policy','Low']];
-let RL='All';
-const rRender=()=>{$('#rchips').innerHTML=['All','High','Medium','Low'].map(x=>`<button class="chip" data-lv="${x}" aria-pressed="${x===RL}">${x}${x==='All'?'':' ('+RISKS.filter(r=>r[4]===x).length+')'}</button>`).join('');
-$('#rlist').innerHTML=RISKS.filter(r=>RL==='All'||r[4]===RL).map(([a,z,b,c,l])=>`<div class="box lv-${l}"><div class="rh"><h3>${a}</h3><span class="pill ${l==='High'?'p-Mer':l==='Medium'?'p-Tech':'p-Ops'}">${l}</span></div><div class="meta" style="font-family:'Noto Sans TC'">${z}</div><p style="margin:8px 0 6px;font-size:15px"><b>Impact:</b> ${b}</p><p style="margin:0;font-size:15px"><b>Mitigation:</b> ${c}</p></div>`).join('')};
-$('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b){RL=b.dataset.lv;rRender()}});
 
 const tick=()=>{const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 tick();setInterval(tick,30000);
-renderAll();mCheck();rRender();
+renderAll();mCheck();
 /* animated name: SIID -> 食, BAO -> 寶 -> 飽 */
 const CAP=['Siidbao comes from the Hakka 食飽: to have eaten well.','SIID becomes 食: to eat, and an echo of the English “seed”.','BAO becomes 寶: the hidden treasure in good food.','BAO becomes 飽: the joy of a full belly.'];
 /* text morph, each half on its own: SIID -> 食, BAO -> 寶 -> 飽 */
