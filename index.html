@@ -63,7 +63,7 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .frow{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:38px;padding:0 12px;font-size:14px}
 .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.filters select{min-height:38px;font-size:14px;flex:1}
+.filters select{min-height:38px;font-size:14px;flex:1 1 auto;min-width:fit-content;padding-right:28px}
 .range{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
 .range input{flex:1;accent-color:var(--red);min-height:30px;border:0;padding:0}
 .feed{flex:1;overflow-y:auto;padding:10px 12px 16px;display:grid;gap:10px;align-content:start}
@@ -294,6 +294,12 @@ a.btn,.btn,.chip,nav.top a{position:relative;overflow:hidden;--mx:50%;--my:0%}
 a.btn::before,.btn::before,.chip::before,nav.top a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(80px 60px at var(--mx) var(--my),rgb(255 255 255/.45),transparent 70%)}
 a.btn:hover::before,.btn:hover::before,.chip:hover::before,nav.top a:hover::before,a.btn:active::before,.btn:active::before,.chip:active::before{opacity:1}
 @media(prefers-reduced-motion:reduce){a.btn,.btn,.chip{transition:none}a.btn:active,.btn:active,.chip:active{transform:none}}
+/* liquid glass refraction layer (SVG displacement) */
+.lg{position:relative;isolation:isolate;overflow:hidden}
+.lg>.lg-fx{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);filter:url(#lg-warp);overflow:hidden}
+.lg>.lg-shine{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 2px 2px 1px 0 rgb(255 255 255/.45),inset -1px -1px 1px 1px rgb(255 255 255/.25)}
+.lg-on nav.top{background:color-mix(in srgb,var(--redd) 45%,transparent)}
+.lg-on .hstats div{background:linear-gradient(160deg,rgb(255 255 255/.5),rgb(255 255 255/.18))}
 /* demo partners on the map */
 .shops li.pt{border-color:color-mix(in srgb,var(--green) 70%,transparent)}
 .ptag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--green);color:#fff;vertical-align:2px}
@@ -312,7 +318,7 @@ a.btn:hover::before,.btn:hover::before,.chip:hover::before,nav.top a:hover::befo
 <div class="wrap hgrid">
 <div>
 <h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="morph" id="morph" aria-hidden="true"><span class="ms" id="ma"><span class="sz">SIID</span><span></span><span>SIID</span></span><span class="ms" id="mb"><span class="sz">BAO</span><span></span><span>BAO</span></span></span></h1>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="thr"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lg-warp" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="1" seed="5" result="turb"/><feComponentTransfer in="turb" result="map"><feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5"/><feFuncG type="gamma" amplitude="0" exponent="1" offset="0"/><feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5"/></feComponentTransfer><feGaussianBlur in="turb" stdDeviation="3" result="soft"/><feSpecularLighting in="soft" surfaceScale="5" specularConstant="1" specularExponent="100" lighting-color="white" result="spec"><fePointLight x="-200" y="-200" z="300"/></feSpecularLighting><feComposite in="spec" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit"/><feDisplacementMap in="SourceGraphic" in2="map" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="thr"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
 <p class="cap" id="cap" aria-live="off">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
 <p class="tag">Discover food. Treasure every bite.</p>
 <p class="lead">Unsold food from the shops around National Central University, 40–70% off, reserved online and picked up tonight.</p>
@@ -684,7 +690,7 @@ const SH=[['奇東麵包店','b',24.9605045,121.1900062,'中央路'],
 let MF='all',MAP=null;const MK={};const PT=['小木屋鬆餅','傻師傅湯包'];SH.forEach(s=>s.p=PT.includes(s.n));SH.sort((a,b)=>(b.p-a.p)||(a.d-b.d));
 const popup=s=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=s.n;const p=document.createElement('div');p.textContent=`${TY[s.t][0]} · ${s.st} · about ${s.d} m from NCU`;const q=document.createElement('div');q.style.cssText='margin-top:4px;color:#7c4a3a;font-size:13px';q.textContent=s.p?'SIIDBAO partner':'Pilot target shop. Not a SIIDBAO partner yet.';if(s.p){q.style.color='#15803d';q.style.fontWeight='700'}d.append(b,p,q);return d};
 if(window.L){
-MAP=L.map('lmap',{scrollWheelZoom:false}).setView([24.9655,121.1922],16);
+MAP=L.map('lmap',{scrollWheelZoom:true,dragging:true,touchZoom:true,doubleClickZoom:true,wheelPxPerZoomLevel:90}).setView([24.9655,121.1922],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
 L.circle(NCU,{radius:1000,color:'#dc2626',weight:2,dashArray:'6 6',fill:false}).addTo(MAP);
 L.circle(NCU,{radius:500,color:'#dc2626',weight:2,dashArray:'6 6',fillColor:'#dc2626',fillOpacity:.06}).addTo(MAP);
@@ -699,6 +705,10 @@ if(MAP)SH.forEach(s=>{const m=MK[s.i];const show=MF==='all'||(MF==='p'?s.p:s.t==
 $('#mapChips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){MF=b.dataset.mf;mapRender()}});
 $('#shopList').addEventListener('click',e=>{const li=e.target.closest('[data-si]');if(!li)return;$$('#shopList li').forEach(x=>x.classList.toggle('on',x===li));const s=SH.find(x=>x.i===+li.dataset.si);if(MAP){MAP.setView([s.la,s.lo],18);MK[s.i].openPopup();$('#lmap').scrollIntoView({block:'nearest'})}});
 mapRender();
+/* liquid glass: refraction layer on the nav and hero controls (not Safari, which can't filter a backdrop) */
+{const sf=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+if(!sf&&CSS.supports('backdrop-filter','blur(1px)')){document.documentElement.classList.add('lg-on');
+$$('nav.top, .hero a.btn.ghost, .hstats div').forEach(el=>{el.classList.add('lg');const fx=document.createElement('span');fx.className='lg-fx';const sh=document.createElement('span');sh.className='lg-shine';el.prepend(fx);el.append(sh)})}}
 /* interactive glass: light follows the pointer */
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('a.btn,.btn,.chip,nav.top a');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 
