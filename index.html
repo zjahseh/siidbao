@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIIDBAO business plan</title>
-<meta name="claude:search" content="A restaurant-style website for SIIDBAO, a food rescue platform pilot at National Central University in Taiwan. The name morphs from SIIDBAO into 食BAO, 食寶 and 食飽. Visitors browse tonight's menu, reserve and pay in a working app demo, post listings as a merchant, explore a real map of food shops near the campus. It is styled in warm red and gold.">
+<meta name="claude:search" content="A restaurant-style website for SIIDBAO, a food rescue platform pilot at National Central University in Taiwan. The name morphs part by part: SIID into 食, then BAO into 寶 and 飽. Visitors browse tonight's menu, reserve and pay in a working app demo, post listings as a merchant, explore a real map of food shops near the campus. It is styled in warm red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E9%A3%9F%E5%AF%B6%E9%A3%BD&display=swap" rel="stylesheet">
@@ -166,8 +166,9 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:860px){.hgrid,.mapg{grid-template-columns:minmax(0,1fr)}.hart{order:-1;max-width:520px;margin:0 auto}.menu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.makers{grid-template-columns:minmax(0,1fr)}.hstats{grid-template-columns:minmax(0,1fr)}}
 /* animated name */
-.morph{display:inline-grid;filter:url(#thr) blur(.5px);font-family:"Playfair Display SC","Noto Serif TC",serif;font-weight:900;line-height:1.1;padding:.05em 0}
-.morph>span{grid-area:1/1;white-space:nowrap;user-select:none}
+.morph{display:inline-flex;gap:.06em;filter:url(#thr) blur(.5px);font-family:"Playfair Display SC","Noto Serif TC",serif;font-weight:900;line-height:1.1;padding:.05em 0}
+.ms{display:inline-grid}
+.ms>span{grid-area:1/1;white-space:nowrap;user-select:none;justify-self:center}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nm{display:inline-flex;gap:.1em;align-items:center}
 .sl{display:inline-grid;justify-items:center;align-items:center}
@@ -274,7 +275,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <header class="hero band" id="top">
 <div class="wrap hgrid">
 <div>
-<h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="morph" aria-hidden="true"><span id="mt1"></span><span id="mt2">SIIDBAO</span></span></h1>
+<h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="morph" aria-hidden="true"><span class="ms" id="ma"><span></span><span>SIID</span></span><span class="ms" id="mb"><span></span><span>BAO</span></span></span></h1>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="thr"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
 <p class="cap" id="cap" aria-live="off">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
 <p class="tag">Discover food. Treasure every bite.</p>
@@ -716,17 +717,20 @@ tick();setInterval(tick,30000);
 renderAll();mCheck();rRender();
 /* animated name: SIID -> 食, BAO -> 寶 -> 飽 */
 const CAP=['Siidbao comes from the Hakka 食飽: to have eaten well.','SIID becomes 食: to eat, and an echo of the English “seed”.','BAO becomes 寶: the hidden treasure in good food.','BAO becomes 飽: the joy of a full belly.'];
-/* text morph: SIIDBAO -> 食BAO -> 食寶 -> 食飽 */
-{const MT=['SIIDBAO','食BAO','食寶','食飽'],t1=$('#mt1'),t2=$('#mt2'),cap=$('#cap');
+/* text morph, each half on its own: SIID -> 食, BAO -> 寶 -> 飽 */
+{const ST=[['SIID','BAO'],['食','BAO'],['食','寶'],['食','飽']],cap=$('#cap');
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MORPH=RM?0.05:1.2,COOL=1.8;let idx=MT.length-1,morph=0,cool=COOL,last=performance.now();
-const setM=f=>{t2.style.filter=`blur(${Math.min(8/f-8,100)}px)`;t2.style.opacity=`${Math.pow(f,.4)*100}%`;const g=1-f;t1.style.filter=`blur(${Math.min(8/g-8,100)}px)`;t1.style.opacity=`${Math.pow(g,.4)*100}%`};
-const settle=()=>{morph=0;t2.style.filter='';t2.style.opacity='100%';t1.style.filter='';t1.style.opacity='0%'};
-const step=()=>{morph-=cool;cool=0;let f=morph/MORPH;if(f>1){cool=COOL;f=1}setM(f)};
-t1.textContent=MT[idx];t2.textContent=MT[0];cap.textContent=CAP[0];settle();
-const tick=now=>{requestAnimationFrame(tick);const inc=cool>0;const dt=Math.min((now-last)/1000,.1);last=now;cool-=dt;
-if(cool<=0){if(inc){idx=(idx+1)%MT.length;t1.textContent=MT[idx];t2.textContent=MT[(idx+1)%MT.length];cap.textContent=CAP[(idx+1)%MT.length]}step()}else settle()};
-requestAnimationFrame(tick)}
+const MORPH=RM?0.05:1.2,HOLD=1.8;
+const slots=['#ma','#mb'].map(s=>{const [a,b]=$(s).children;return{a,b,cur:b.textContent,t0:-1}});
+const blur=f=>`blur(${Math.min(8/Math.max(f,.0001)-8,100)}px)`;
+const draw=(s,f)=>{s.b.style.filter=blur(f);s.b.style.opacity=`${Math.pow(f,.4)*100}%`;s.a.style.filter=blur(1-f);s.a.style.opacity=`${Math.pow(1-f,.4)*100}%`};
+const done=s=>{s.t0=-1;s.a.textContent='';s.a.style.opacity='0%';s.b.style.filter='';s.b.style.opacity='100%'};
+let si=0;
+const go=()=>{si=(si+1)%ST.length;cap.textContent=CAP[si];const now=performance.now();
+slots.forEach((s,j)=>{const nx=ST[si][j];if(nx===s.cur)return;s.a.textContent=s.cur;s.b.textContent=nx;s.cur=nx;s.t0=now;draw(s,0)});
+setTimeout(go,(MORPH+HOLD)*1000)};
+const tick=now=>{requestAnimationFrame(tick);slots.forEach(s=>{if(s.t0<0)return;const f=(now-s.t0)/1000/MORPH;if(f>=1)done(s);else draw(s,f)})};
+cap.textContent=CAP[0];slots.forEach(done);requestAnimationFrame(tick);setTimeout(go,HOLD*1000)}
 
 /* real shops near NCU, from OpenStreetMap (ODbL) */
 const NCU=[24.96844,121.19155];
