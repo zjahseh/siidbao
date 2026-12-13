@@ -89,6 +89,9 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .sheet.on{display:grid}
 .screenwrap{position:relative;border-radius:32px;overflow:hidden}
 .paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chip.pay{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px;font-weight:700;font-size:14px;color:var(--ink)}
+.chip.pay svg{width:20px;height:20px;flex:none}
+.chip.pay[aria-pressed=true]{background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);color:var(--ink);border:2px solid var(--green);box-shadow:inset 0 1px 0 var(--gl-hi),0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 .code{font-family:"SF Pro Rounded",ui-rounded,"Karla",system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:.18em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);text-align:center;line-height:1;padding:14px 0 14px .18em;margin:0 auto;width:min(100%,240px);border-radius:20px;background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);border:1px solid var(--gl-bd);box-shadow:inset 0 1px 0 var(--gl-hi),0 8px 24px var(--gl-sh)}
 /* panel */
 .panel{background:var(--bg);color:var(--ink);border-radius:28px;padding:18px;display:flex;flex-direction:column;min-height:0}
@@ -554,11 +557,14 @@ return `<div class="card"><div class="t"><b>${esc(l.title)}${l.isNew?'<span clas
 :`<div class="empty">No food matches these filters right now.<br>Try a higher budget or a wider distance.</div>`};
 
 const firstOrder=()=>S.orders.length===0;
+const PAY=[['LINE Pay','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#06C755" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1 1.5-1.6 2.3-3.3 2.3-5.3C22.5 6.3 17.8 2.5 12 2.5z"/><text x="12" y="13.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.2" font-weight="800" fill="#fff">LINE</text></svg>','Pay'],
+['Apple Pay','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>','Pay'],
+['Cash','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5.5 9.5v.01M18.5 14.5v.01"/></svg>','Cash']];
 const openSheet=id=>{const l=S.list.find(x=>x.id===id);if(!l)return;const p=firstOrder()?39:l.price;
 $('#sheet').innerHTML=`<b style="font-size:18px">${esc(l.title)}</b><div class="meta">${esc(shop(l.m).name)} · pickup ${esc(l.win)}</div>
 <div class="pr"><strong>NT$${p}</strong>${p!==l.price?`<s>NT$${l.price}</s><span class="off">First order offer</span>`:''}</div>
 <div class="meta">Prepaid. Not refunded after the pickup window closes. Refunded automatically if the shop can't fulfil it.</div>
-<div class="paygrid" role="group" aria-label="Payment">${['LINE Pay','JKOPay','Card'].map((x,i)=>`<button class="chip" data-pay="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}</div>
+<div class="paygrid" role="group" aria-label="Payment">${PAY.map(([x,ic,lb],i)=>`<button class="chip pay" data-pay="${x}" aria-pressed="${i===0}" aria-label="${x}">${ic}<span>${lb}</span></button>`).join('')}</div>
 <div style="display:flex;gap:8px"><button class="btn o" id="sx" style="flex:1">Cancel</button><button class="btn" id="sp" data-id="${esc(l.id)}" style="flex:2">Pay NT$${p}</button></div>`;
 $('#sheet').classList.add('on');$('#sp').focus()};
 
