@@ -166,8 +166,10 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:860px){.hgrid,.mapg{grid-template-columns:minmax(0,1fr)}.hart{order:-1;max-width:520px;margin:0 auto}.menu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.makers{grid-template-columns:minmax(0,1fr)}.hstats{grid-template-columns:minmax(0,1fr)}}
 /* animated name */
-.morph{display:inline-flex;gap:.06em;filter:url(#thr) blur(.5px);font-family:"Playfair Display SC","Noto Serif TC",serif;font-weight:900;line-height:1.1;padding:.05em 0}
+.morph{display:inline-flex;gap:.06em;font-family:"Playfair Display SC","Noto Serif TC",serif;font-weight:900;line-height:1.1;padding:.05em 0}
+.morph.on{filter:url(#thr)}
 .ms{display:inline-grid}
+.ms>.sz{visibility:hidden}
 .ms>span{grid-area:1/1;white-space:nowrap;user-select:none;justify-self:center}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nm{display:inline-flex;gap:.1em;align-items:center}
@@ -275,7 +277,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <header class="hero band" id="top">
 <div class="wrap hgrid">
 <div>
-<h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="morph" aria-hidden="true"><span class="ms" id="ma"><span></span><span>SIID</span></span><span class="ms" id="mb"><span></span><span>BAO</span></span></span></h1>
+<h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="morph" id="morph" aria-hidden="true"><span class="ms" id="ma"><span class="sz">SIID</span><span></span><span>SIID</span></span><span class="ms" id="mb"><span class="sz">BAO</span><span></span><span>BAO</span></span></span></h1>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="thr"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
 <p class="cap" id="cap" aria-live="off">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
 <p class="tag">Discover food. Treasure every bite.</p>
@@ -721,7 +723,7 @@ const CAP=['Siidbao comes from the Hakka 食飽: to have eaten well.','SIID beco
 {const ST=[['SIID','BAO'],['食','BAO'],['食','寶'],['食','飽']],cap=$('#cap');
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MORPH=RM?0.05:1.2,HOLD=1.8;
-const slots=['#ma','#mb'].map(s=>{const [a,b]=$(s).children;return{a,b,cur:b.textContent,t0:-1}});
+const ME=$('#morph');const slots=['#ma','#mb'].map(s=>{const [,a,b]=$(s).children;return{a,b,cur:b.textContent,t0:-1}});
 const blur=f=>`blur(${Math.min(8/Math.max(f,.0001)-8,100)}px)`;
 const draw=(s,f)=>{s.b.style.filter=blur(f);s.b.style.opacity=`${Math.pow(f,.4)*100}%`;s.a.style.filter=blur(1-f);s.a.style.opacity=`${Math.pow(1-f,.4)*100}%`};
 const done=s=>{s.t0=-1;s.a.textContent='';s.a.style.opacity='0%';s.b.style.filter='';s.b.style.opacity='100%'};
@@ -729,7 +731,7 @@ let si=0;
 const go=()=>{si=(si+1)%ST.length;cap.textContent=CAP[si];const now=performance.now();
 slots.forEach((s,j)=>{const nx=ST[si][j];if(nx===s.cur)return;s.a.textContent=s.cur;s.b.textContent=nx;s.cur=nx;s.t0=now;draw(s,0)});
 setTimeout(go,(MORPH+HOLD)*1000)};
-const tick=now=>{requestAnimationFrame(tick);slots.forEach(s=>{if(s.t0<0)return;const f=(now-s.t0)/1000/MORPH;if(f>=1)done(s);else draw(s,f)})};
+const tick=now=>{requestAnimationFrame(tick);slots.forEach(s=>{if(s.t0<0)return;const f=(now-s.t0)/1000/MORPH;if(f>=1)done(s);else draw(s,f)});ME.classList.toggle('on',slots.some(s=>s.t0>=0))};
 cap.textContent=CAP[0];slots.forEach(done);requestAnimationFrame(tick);setTimeout(go,HOLD*1000)}
 
 /* real shops near NCU, from OpenStreetMap (ODbL) */
