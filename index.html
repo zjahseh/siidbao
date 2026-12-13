@@ -267,6 +267,34 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 @media(max-width:1020px){.demo{grid-template-columns:minmax(0,1fr)}.phone{max-width:400px;margin:0 auto;width:100%}.pane{max-height:none}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.bmc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"vp vp" "cs cr" "ch kr" "ka kp" "rv co"}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.head{grid-template-columns:auto minmax(0,1fr)}.greet{grid-column:1/-1;max-width:none}.g2,.g3,.story{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;flex:none;max-width:45%}.flow,.g4,.bmc{grid-template-columns:minmax(0,1fr)}.bmc{grid-template-areas:"vp" "cs" "cr" "ch" "kr" "ka" "kp" "rv" "co"}.form{grid-template-columns:minmax(0,1fr)}.isrow{grid-template-columns:minmax(0,1fr) 4em 6.5em}.isrow .bar{display:none}.screen{height:640px;min-height:0}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* liquid glass */
+:root{--gl-bg:light-dark(rgb(255 255 255/.42),rgb(255 255 255/.06));--gl-top:light-dark(rgb(255 255 255/.75),rgb(255 255 255/.13));--gl-bd:light-dark(rgb(255 255 255/.75),rgb(255 255 255/.15));--gl-hi:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.3));--gl-sh:light-dark(rgb(120 50 20/.12),rgb(0 0 0/.35))}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.3;
+background:radial-gradient(28vmax 28vmax at 12% 18%,#ef4444,transparent 70%),radial-gradient(24vmax 24vmax at 88% 30%,#f59e0b,transparent 70%),radial-gradient(26vmax 26vmax at 30% 85%,#22c55e,transparent 70%),radial-gradient(22vmax 22vmax at 80% 85%,#dc2626,transparent 70%)}
+body{background:var(--bg)}
+@media(prefers-color-scheme:dark){body::before{opacity:.16}}
+.alt{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.band:not(.hero):not(.demoBand):not(.alt){background:transparent}
+.hero{background:radial-gradient(40% 60% at 8% 10%,rgb(239 68 68/.16),transparent 70%),radial-gradient(35% 50% at 60% 95%,rgb(34 197 94/.14),transparent 70%),radial-gradient(30% 45% at 95% 5%,rgb(245 158 11/.18),transparent 70%),#fbf1e1}
+.box,.hstats div,.mapbox,.chip,.sheet,.shops li,a.btn.ghost,.btn.o{
+background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+border:1px solid var(--gl-bd);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 -1px 2px rgb(255 255 255/.06),0 10px 30px var(--gl-sh)}
+.shops li{-webkit-backdrop-filter:none;backdrop-filter:none}
+.box,.hstats div{position:relative}
+.box::after,.hstats div::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 15% 0%,rgb(255 255 255/.16),transparent 45%)}
+.btn,a.btn:not(.ghost),.chip[aria-pressed=true]{background-image:linear-gradient(180deg,rgb(255 255 255/.32),rgb(255 255 255/0) 55%,rgb(0 0 0/.08));box-shadow:inset 0 1px 0 rgb(255 255 255/.55),inset 0 -2px 4px rgb(0 0 0/.12),0 6px 18px color-mix(in srgb,var(--red) 35%,transparent)}
+a.btn,.btn,.chip{transition:transform .18s cubic-bezier(.3,1.6,.5,1),filter .18s}
+a.btn:active,.btn:active,.chip:active{transform:scale(.96)}
+nav.top{background:color-mix(in srgb,var(--redd) 62%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 -1px 0 rgb(255 255 255/.18),0 8px 24px rgb(0 0 0/.18)}
+nav.top a:hover{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.box,.hstats div,.mapbox,.chip,.sheet,.shops li{background:var(--card)}nav.top{background:var(--redd)}}
+/* demo partners on the map */
+.shops li.pt{border-color:color-mix(in srgb,var(--green) 70%,transparent)}
+.ptag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--green);color:#fff;vertical-align:2px}
+.leaflet-tooltip.ptip{background:#15803d;color:#fff;border:0;font-weight:700;box-shadow:0 4px 12px rgb(0 0 0/.3)}
+.leaflet-tooltip.ptip::before{border-top-color:#15803d}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -378,7 +406,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <section class="band" id="map">
 <div class="wrap">
 <h2>The pilot zone: a 1 km walk from NCU</h2>
-<p class="lead">Real food shops around National Central University, from OpenStreetMap. These are the shops we plan to visit first; none is a SIIDBAO partner yet.</p>
+<p class="lead">Real food shops around National Central University, from OpenStreetMap. For this demo we picked two of them as partners, 小木屋鬆餅 and 傻師傅湯包 (in green). They are demo choices only: no agreement has been signed with any shop.</p>
 <div class="chips" id="mapChips" style="margin-top:14px"></div>
 <div class="mapg">
 <div class="mapbox"><div id="lmap" role="region" aria-label="Map of food shops near National Central University"></div></div>
@@ -451,7 +479,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <div>
 <p class="fname">SIIDBAO</p>
 <p>Discover food. Treasure every bite. A better future can begin with asking “Have you eaten?”</p>
-<p style="opacity:.75">Business plan project. Shops and listings in the app demo are sample data; the map shows real shops, none of which are partners yet.</p>
+<p style="opacity:.75">Business plan project. Listings and prices in the app demo are sample data. 小木屋鬆餅 and 傻師傅湯包 appear as demo partners only; no shop has signed with SIIDBAO.</p>
 </div>
 <div>
 <b>Sources</b>
@@ -471,12 +499,12 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
-const KEY='siidbao-demo-v1';
+const KEY='siidbao-demo-v2';
 const SHOPS=[
-{id:'m1',name:'Morning Wheat Bakery',type:'Bakery',dist:250,ang:-50,ic:'bread',story:'Bakes from dawn for the morning rush. Whatever bread is left at closing becomes a Surprise Bag instead of going in the bin.'},
+{id:'m1',name:'小木屋鬆餅 Cabin Waffles',type:'Waffles & café · demo partner',dist:250,ang:-50,ic:'bread',story:'The waffle cabin by the 百花川 path on campus. Demo partner: waffles left near closing become a Surprise Bag. Sample listings for the demo only.'},
 {id:'m2',name:'Auntie Lin Bento',type:'Bento shop',dist:420,ang:25,ic:'bento',story:'A family bento counter near the dorms. Cooks in batches at lunch, so a few boxes are always left by evening.'},
 {id:'m3',name:'Corner Bean Café',type:'Café',dist:650,ang:140,ic:'cup',story:'Students study here all afternoon. Cakes and pastries made that morning are offered as named items after 20:00.'},
-{id:'m4',name:'Hakka Rice Kitchen',type:'Restaurant',dist:880,ang:205,ic:'bowl',story:'Hakka home cooking, the dishes behind our name. Rice dishes left after dinner service go out as Surprise Bags.'},
+{id:'m4',name:'傻師傅湯包 Sha Shifu Soup Dumplings',type:'Soup dumplings · demo partner',dist:450,ang:150,ic:'bowl',story:'Soup dumplings on 五興路331巷, a short walk from the back gate. Demo partner: steamers left after dinner go out as Surprise Bags. Sample listings for the demo only.'},
 {id:'m5',name:'Little Leaf Deli',type:'Vegetarian deli',dist:300,ang:95,ic:'leaf',story:'A small vegetarian deli. Every listing is meat-free, which makes it a favourite for the vegetarian filter.'}];
 const ICON={bread:'<path d="M8 30c0-10 7-16 16-16s16 6 16 16v6H8z" fill="#e8a54b"/><path d="M16 22l4 6M24 20v8M32 22l-4 6" stroke="#9a4f12" stroke-width="2.5" stroke-linecap="round"/>',
 bento:'<rect x="6" y="12" width="36" height="26" rx="5" fill="#241413"/><rect x="9" y="15" width="16" height="20" rx="3" fill="#fffdf7"/><rect x="27" y="15" width="12" height="9" rx="2" fill="#facc15"/><rect x="27" y="26" width="12" height="9" rx="2" fill="#15803d"/><circle cx="17" cy="25" r="3" fill="#dc2626"/>',
@@ -484,12 +512,12 @@ cup:'<rect x="10" y="16" width="22" height="22" rx="6" fill="#fffaf3" stroke="#a
 bowl:'<path d="M6 22h36c0 10-8 16-18 16S6 32 6 22z" fill="#dc2626"/><path d="M10 22c2-6 8-9 14-9s12 3 14 9z" fill="#fffdf7"/><path d="M30 6l-6 14M36 8l-9 13" stroke="#7c4a3a" stroke-width="2.5" stroke-linecap="round"/>',
 leaf:'<path d="M10 38C10 20 22 10 40 10c0 18-10 28-28 28z" fill="#2f9a57"/><path d="M12 36L32 16" stroke="#bbf7d0" stroke-width="2.5" stroke-linecap="round"/>'};
 const BASE=[
-{id:'l1',m:'m1',kind:'bag',title:'Bread & pastries bag',price:89,orig:190,veg:1,all:['gluten','egg','dairy'],by:'tomorrow 12:00',win:'20:00–21:00',qty:5,sold:3},
+{id:'l1',m:'m1',kind:'bag',title:'Waffle Surprise Bag',price:89,orig:190,veg:1,all:['gluten','egg','dairy'],by:'tomorrow 12:00',win:'20:00–21:00',qty:5,sold:3},
 {id:'l2',m:'m2',kind:'bag',title:'Bento bag (serves one)',price:59,orig:130,veg:0,all:['soy','egg'],by:'tonight 22:00',win:'19:30–20:30',qty:6,sold:4},
 {id:'l3',m:'m3',kind:'item',title:'Matcha pound cake slice ×2',price:60,orig:110,veg:1,all:['gluten','egg','dairy'],by:'tonight 23:00',win:'20:30–21:30',qty:4,sold:1},
-{id:'l4',m:'m4',kind:'bag',title:'Hakka rice dishes bag',price:129,orig:280,veg:0,all:['soy'],by:'tonight 22:00',win:'20:00–21:00',qty:3,sold:2},
+{id:'l4',m:'m4',kind:'bag',title:'Soup dumpling bag (湯包)',price:129,orig:280,veg:0,all:['gluten','soy'],by:'tonight 22:00',win:'20:00–21:00',qty:3,sold:2},
 {id:'l5',m:'m5',kind:'item',title:'Tofu & greens rice bowl',price:65,orig:115,veg:1,all:['soy'],by:'tonight 21:30',win:'19:30–20:30',qty:5,sold:2},
-{id:'l6',m:'m1',kind:'item',title:'Pork floss buns ×3',price:55,orig:105,veg:0,all:['gluten','egg'],by:'tomorrow 10:00',win:'20:00–21:00',qty:4,sold:4},
+{id:'l6',m:'m1',kind:'item',title:'Honey butter waffle ×2',price:55,orig:105,veg:1,all:['gluten','egg','dairy'],by:'tomorrow 10:00',win:'20:00–21:00',qty:4,sold:4},
 {id:'l7',m:'m5',kind:'bag',title:'Vegan deli bag',price:89,orig:185,veg:1,all:['nuts','soy'],by:'tonight 22:00',win:'20:30–21:30',qty:3,sold:0}];
 const fresh=()=>({list:JSON.parse(JSON.stringify(BASE)),orders:[],seeds:0,saved:['m1'],noshow:1,picked0:14});
 let S;
@@ -649,7 +677,7 @@ const SH=[['奇東麵包店','b',24.9605045,121.1900062,'中央路'],
 ['山丘餐廳','r',24.960759,121.1909668,'民族路二段'],['小木屋','r',24.9671565,121.1907715,'中央路'],['熱浪島南洋蔬食茶堂','r',24.9637943,121.1917052,'中央路216巷86弄'],['歐姆萊斯','r',24.9642892,121.1907476,'中央路'],['福陞 紅油炒手','r',24.9641931,121.1904657,'中央路145巷'],['福泉豆花','r',24.9652901,121.1909283,'中央路'],['熟檸檬食肆','r',24.9644392,121.1908222,'中央路216巷'],['秘密基地','r',24.9647544,121.190944,'中央路'],['東東生鮮手工大水餃','r',24.9651315,121.1935441,'五興路'],['萊姆斯早午餐','r',24.9640076,121.1905813,'中央路'],['火靠窯Pizza','r',24.9642038,121.1929864,'五興路331巷'],['太祖魷魚羹','r',24.9642216,121.193044,'五興路331巷'],['達啵廚房','r',24.9641934,121.1906961,'中央路'],['惟客早餐店','r',24.964046,121.1905677,'中央路'],['27秀梅','r',24.9650788,121.1908682,'中央路'],['真功夫 蔥抓餅','r',24.9649057,121.1932544,'五興路331巷'],['滷味居','r',24.9643972,121.1908039,'中央路'],['白胡子牛排館','r',24.9641071,121.1905676,'中央路'],['饌食園','r',24.9652433,121.1935428,'五興路'],['京城韓式湯飯','r',24.9642449,121.1931822,'五興路331巷'],['八哥重慶酸辣粉','r',24.9637904,121.1907507,'中央路'],['一億園','r',24.965017,121.1935452,'五興路'],['一品鍋','r',24.965465,121.1936786,'五興路'],['漢林大漢堡','r',24.9645276,121.1906021,'中央路149巷'],['大中央厚切牛排','r',24.9647076,121.1907025,'中央路'],['雞排車','r',24.964927,121.1935696,'五興路'],['7餐(松果餐廳)','r',24.9656094,121.1954196,'中大路300號'],['麥味登','r',24.9653458,121.1935377,'五興路'],['馬爾波咖啡','r',24.9638284,121.1907406,'中央路'],['傻師傅湯包','r',24.9646998,121.1933577,'五興路331巷'],['麥堡堡早點','r',24.9649972,121.1908195,'中央路'],['山頂洞人','r',24.9650501,121.1936381,'五興路'],['內卡小館','r',24.9643271,121.1931162,'五興路331巷'],['韓林','r',24.9645569,121.1932753,'五興路331巷'],['健康美食館','r',24.9647964,121.1909519,'中央路'],["Daddy's美式餐廳",'r',24.9636874,121.1907647,'中央路'],['幸福小館','r',24.9649518,121.1908049,'中央路'],['香恬園','r',24.9654007,121.193671,'五興路'],['香城燒臘','r',24.9648861,121.1935238,'五興路331巷'],['饕客滷味','r',24.9651912,121.1935423,'五興路337號'],
 ['麥當勞','f',24.9603533,121.1881444,'民族路雙連一段88號'],['八方雲集','f',24.964702,121.190919,'中央路226之1號'],['美味王','f',24.9652227,121.1936522,'五興路'],['漢堡王','f',24.9669442,121.1906114,'中大路300號'],['拉亞漢堡','f',24.9653923,121.19096,'中央路']]
 .map(([n,t,la,lo,st],i)=>{const R=6371000,r=Math.PI/180,dl=(la-NCU[0])*r,dg=(lo-NCU[1])*r,a=Math.sin(dl/2)**2+Math.cos(NCU[0]*r)*Math.cos(la*r)*Math.sin(dg/2)**2;return{i,n,t,la,lo,st,d:Math.round(2*R*Math.asin(Math.sqrt(a))/10)*10}}).sort((a,b)=>a.d-b.d);
-let MF='all',MAP=null;const MK={};
+let MF='all',MAP=null;const MK={};const PT=['小木屋鬆餅','傻師傅湯包'];SH.forEach(s=>s.p=PT.includes(s.n));SH.sort((a,b)=>(b.p-a.p)||(a.d-b.d));
 const popup=s=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=s.n;const p=document.createElement('div');p.textContent=`${TY[s.t][0]} · ${s.st} · about ${s.d} m from NCU`;const q=document.createElement('div');q.style.cssText='margin-top:4px;color:#7c4a3a;font-size:13px';q.textContent='Pilot target shop. Not a SIIDBAO partner yet.';d.append(b,p,q);return d};
 if(window.L){
 MAP=L.map('lmap',{scrollWheelZoom:false}).setView([24.9655,121.1922],16);
@@ -657,13 +685,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 L.circle(NCU,{radius:1000,color:'#dc2626',weight:2,dashArray:'6 6',fill:false}).addTo(MAP);
 L.circle(NCU,{radius:500,color:'#dc2626',weight:2,dashArray:'6 6',fillColor:'#dc2626',fillOpacity:.06}).addTo(MAP);
 L.circleMarker(NCU,{radius:11,color:'#fff',weight:3,fillColor:'#ca8a04',fillOpacity:1}).addTo(MAP).bindTooltip('National Central University 中央大學',{permanent:true,direction:'top',offset:[0,-10]});
-SH.forEach(s=>{MK[s.i]=L.circleMarker([s.la,s.lo],{radius:7,color:'#fff',weight:2,fillColor:TY[s.t][1],fillOpacity:.95}).addTo(MAP).bindPopup(popup(s))});
+SH.forEach(s=>{MK[s.i]=L.circleMarker([s.la,s.lo],s.p?{radius:12,color:'#fff',weight:3,fillColor:'#15803d',fillOpacity:1}:{radius:7,color:'#fff',weight:2,fillColor:TY[s.t][1],fillOpacity:.95}).addTo(MAP).bindPopup(popup(s));if(s.p)MK[s.i].bindTooltip(s.n+' · demo partner',{permanent:true,direction:'top',offset:[0,-12],className:'ptip'})});
 }else{$('#lmap').innerHTML='<div class="mapfail">The interactive map could not load here. Open the site on GitHub Pages to see it.</div>'}
-const mapRender=()=>{const list=SH.filter(s=>MF==='all'||s.t===MF);
-$('#mapChips').innerHTML=[['all','All shops',SH.length],...Object.entries(TY).map(([k,v])=>[k,v[0],SH.filter(s=>s.t===k).length])].map(([k,l,n])=>`<button class="chip" data-mf="${k}" aria-pressed="${k===MF}">${k==='all'?'':`<span class="dot" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${TY[k][1]}"></span>`}${l} (${n})</button>`).join('');
-$('#mapCount').textContent=`${list.length} shops, nearest first. Tap one to find it on the map.`;
-$('#shopList').innerHTML=list.map(s=>`<li data-si="${s.i}"><span class="dot" style="background:${TY[s.t][1]}"></span><span><b>${esc(s.n)}</b><br><span class="meta">${TY[s.t][0]} · ${esc(s.st)}</span></span><span class="meta" style="white-space:nowrap">${s.d} m</span></li>`).join('');
-if(MAP)SH.forEach(s=>{const m=MK[s.i];const show=MF==='all'||s.t===MF;if(show&&!MAP.hasLayer(m))m.addTo(MAP);if(!show&&MAP.hasLayer(m))m.remove()})};
+const mapRender=()=>{const list=SH.filter(s=>MF==='all'||(MF==='p'?s.p:s.t===MF));
+$('#mapChips').innerHTML=[['all','All shops',SH.length],['p','Demo partners',SH.filter(s=>s.p).length],...Object.entries(TY).map(([k,v])=>[k,v[0],SH.filter(s=>s.t===k).length])].map(([k,l,n])=>`<button class="chip" data-mf="${k}" aria-pressed="${k===MF}">${k==='all'?'':`<span class="dot" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${k==="p"?"#15803d":TY[k][1]}"></span>`}${l} (${n})</button>`).join('');
+$('#mapCount').textContent=`${list.length} shops, demo partners first, then nearest. Tap one to find it on the map.`;
+$('#shopList').innerHTML=list.map(s=>`<li data-si="${s.i}"${s.p?' class="pt"':''}><span class="dot" style="background:${s.p?'#15803d':TY[s.t][1]}"></span><span><b>${esc(s.n)}</b>${s.p?'<span class="ptag">Demo partner</span>':''}<br><span class="meta">${TY[s.t][0]} · ${esc(s.st)}</span></span><span class="meta" style="white-space:nowrap">${s.d} m</span></li>`).join('');
+if(MAP)SH.forEach(s=>{const m=MK[s.i];const show=MF==='all'||(MF==='p'?s.p:s.t===MF);if(show&&!MAP.hasLayer(m))m.addTo(MAP);if(!show&&MAP.hasLayer(m))m.remove()})};
 $('#mapChips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){MF=b.dataset.mf;mapRender()}});
 $('#shopList').addEventListener('click',e=>{const li=e.target.closest('[data-si]');if(!li)return;$$('#shopList li').forEach(x=>x.classList.toggle('on',x===li));const s=SH.find(x=>x.i===+li.dataset.si);if(MAP){MAP.setView([s.la,s.lo],18);MK[s.i].openPopup();$('#lmap').scrollIntoView({block:'nearest'})}});
 mapRender();
