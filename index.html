@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIIDBAO business plan</title>
-<meta name="claude:search" content="A restaurant-style website for SIIDBAO, a food rescue platform pilot at National Central University in Taiwan. The name animates between SIID, 食, BAO, 寶 and 飽. Visitors browse tonight's menu, reserve and pay in a working app demo, post listings as a merchant, explore a real map of food shops near the campus, and try a revenue calculator, in warm red and gold.">
+<meta name="claude:search" content="A website for SIIDBAO, a food rescue and local food discovery business plan (Group 7) piloting at National Central University in Taiwan. The name animates between SIID, 食, BAO, 寶 and 飽. Visitors browse tonight's menu, reserve and pay in a working app demo, explore a real map of food shops near campus, read market data and the business model, and use a revenue calculator, in rust, mustard and cream.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E9%A3%9F%E5%AF%B6%E9%A3%BD&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E9%A3%9F%E5%AF%B6%E9%A3%BD&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700;900&family=Karla:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a warm restaurant-style landing page for a food rescue startup, shown to a teacher
-   IDEA a neighbourhood eatery's menu board: tonight's dishes with dotted price leaders, a reservation desk, the makers' stories and a map
-   PICTURE an illustrated table of baos in a bamboo steamer, bread, bento and coffee on a tomato-red round
-   COLOUR warm blush ground, appetizing red #DC2626 dominant, warm gold #CA8A04 accent, deep brown-red ink, leaf green only for seeds
-   TYPE Playfair Display SC display + Karla text (ui-ux-pro-max restaurant pairing), Noto Sans TC for Chinese
-   LAYOUT hero text + food picture; menu in two columns; red reservation band with phone + tracker; map beside shop list; plan sections below */
-:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1a0f0c);--ink:light-dark(#450a0a,#fbeee6);--mute:light-dark(#7c4a3a,#d1b3a6);--soft:light-dark(#fde8df,#2a1813);--line:light-dark(#f3cdbd,#43291f);--red:light-dark(#dc2626,#e2412f);--redd:light-dark(#991b1b,#7f1d1d);--green:light-dark(#15803d,#5fc98a);--leaf:#2f9a57;--sun:#ca8a04;--gold:light-dark(#a16207,#f2c14e);--card:light-dark(#ffffff,#24150f);--bun:#fff4df}
+/* VOICE the team's pitch deck turned into a website for their teacher: warm, confident, with working parts
+   IDEA the Group 7 deck's world: rust and mustard blocks on cream, big bold numbers, short labelled cards
+   PICTURE the bao steamer illustration up top; then the live app, the real NCU map, and the deck's charts redrawn
+   COLOUR cream #F2EADF ground, rust #A8360E dominant, mustard #C98E3A support, dark brown #5C2A1A for depth
+   TYPE Nunito (the deck's face) 800-900 display + Nunito text, Noto Sans TC for Chinese
+   LAYOUT hero name + food picture; app features; then Brand, Opportunity, Market, Model, Finance, Risks as in the deck */
+:root{color-scheme:light dark;--bg:light-dark(#f2eadf,#1a110c);--ink:light-dark(#3d2418,#f6ece2);--mute:light-dark(#6b5444,#cdb9a8);--soft:light-dark(#f8f3eb,#26180f);--line:light-dark(#e3d5c3,#3f2a1d);--red:light-dark(#a8360e,#d9572b);--redd:light-dark(#7d270a,#6e2208);--green:light-dark(#2f7d4a,#5fc98a);--leaf:#2f9a57;--sun:#c98e3a;--mustard:#c98e3a;--brown:#5c2a1a;--gold:light-dark(#8a5a14,#e0a85a);--card:light-dark(#fffaf3,#221510);--bun:#fff4df}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tok{animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Playfair Display SC","Noto Sans TC",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h3{font-family:Karla,"Noto Sans TC",system-ui,sans-serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Nunito,"Noto Sans TC",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-family:Nunito,"Noto Sans TC",system-ui,sans-serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
 h3{font-size:22px;margin-bottom:6px}
 p{margin:0 0 12px;max-width:68ch}
@@ -41,7 +41,7 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--redd);color:#fff}
 nav.top .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
 nav.top a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
 nav.top a:hover{background:rgba(255,255,255,.16)}
-nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;margin-right:8px}
+nav.top .brand{font-family:Nunito;font-size:20px;font-weight:800;margin-right:8px}
 /* hero */
 .hero{background:var(--red);color:#fff}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:center;margin-bottom:28px}
@@ -74,7 +74,7 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .kind.i{background:var(--soft);color:var(--green);border:1px solid var(--line)}
 .meta{font-size:13px;color:var(--mute)}
 .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pr strong{font-size:22px;color:var(--red);white-space:nowrap;font-family:"Playfair Display SC"}
+.pr strong{font-size:22px;color:var(--red);white-space:nowrap;font-family:Nunito}
 .pr s{color:var(--mute);font-size:14px;white-space:nowrap}
 .off{font-size:13px;font-weight:700;color:var(--green);white-space:nowrap}
 .card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
@@ -89,7 +89,7 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .sheet.on{display:grid}
 .screenwrap{position:relative;border-radius:32px;overflow:hidden}
 .paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.code{font-family:"Playfair Display SC";font-size:40px;letter-spacing:.06em;color:var(--red);text-align:center;line-height:1}
+.code{font-family:Nunito;font-size:40px;letter-spacing:.06em;color:var(--red);text-align:center;line-height:1}
 /* panel */
 .panel{background:var(--bg);color:var(--ink);border-radius:28px;padding:18px;display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -115,14 +115,14 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
 .kpi{background:var(--soft);border-radius:16px;padding:12px 14px}
 .kpi span{display:block;font-size:13px;color:var(--mute);font-weight:600}
-.kpi b{font-family:"Playfair Display SC";font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}
+.kpi b{font-family:Nunito;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}
 .meter{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .meter i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .5s}
 /* restaurant hero, menu, map */
 .hero{background:var(--bg);color:var(--ink)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero .word{color:var(--red);font-size:clamp(56px,8vw,104px);font-weight:900}
-.hero .tag{font-family:"Playfair Display SC",Georgia,serif;font-size:clamp(22px,2.4vw,28px);color:var(--ink);margin:4px 0 14px}
+.hero .tag{font-family:Nunito,system-ui,sans-serif;font-size:clamp(22px,2.4vw,28px);color:var(--ink);margin:4px 0 14px}
 .hero .lead{color:var(--mute)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700}
@@ -132,15 +132,15 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .greet2 b{font-family:"Noto Sans TC";font-size:30px;color:var(--red);flex:none}
 .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hstats div{background:var(--soft);border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mute)}
-.hstats b{display:block;font-family:"Playfair Display SC",Georgia,serif;font-size:clamp(20px,2.2vw,26px);color:var(--red);white-space:nowrap}
+.hstats b{display:block;font-family:Nunito,system-ui,sans-serif;font-size:clamp(20px,2.2vw,26px);color:var(--red);white-space:nowrap}
 .hart{margin:0}
 .hart svg{width:100%;height:auto;display:block}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:22px}
 .mi{padding:16px 0;border-bottom:1px dashed var(--line);display:grid;gap:4px}
 .mi .ln{display:flex;align-items:baseline;gap:8px}
-.mi .ln b{font-family:"Playfair Display SC",Georgia,serif;font-size:21px}
+.mi .ln b{font-family:Nunito,system-ui,sans-serif;font-size:21px}
 .mi .ln i{flex:1;min-width:20px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-5px)}
-.mi .ln strong{font-family:"Playfair Display SC",Georgia,serif;font-size:22px;color:var(--red);white-space:nowrap}
+.mi .ln strong{font-family:Nunito,system-ui,sans-serif;font-size:22px;color:var(--red);white-space:nowrap}
 .mi .ft{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .mi button{min-height:44px;border-radius:999px}
 .mi.out{opacity:.55}
@@ -171,11 +171,11 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .sl{display:inline-grid;justify-items:center;align-items:center}
 .sl>i{grid-area:1/1;font-style:normal;opacity:0;transform:translateY(.22em) scale(.92);filter:blur(5px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 .sl>i.on{opacity:1;transform:none;filter:none}
-.zh{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:900}
+.zh{font-family:"Noto Sans TC",sans-serif;font-weight:900}
 .hero .word .zh{font-size:.92em}
-nav.top .brand{display:inline-flex;align-items:center;min-height:40px;font-family:"Playfair Display SC",Georgia,serif;font-size:22px;font-weight:900}
+nav.top .brand{display:inline-flex;align-items:center;min-height:40px;font-family:Nunito,system-ui,sans-serif;font-size:22px;font-weight:900}
 .cap{font-size:18px;font-weight:600;color:var(--red);min-height:1.6em;margin:8px 0 2px}
-.fname{font-family:"Playfair Display SC",Georgia,serif;font-size:36px;font-weight:900;margin:0 0 8px;color:#ff8a6e}
+.fname{font-family:Nunito,system-ui,sans-serif;font-size:36px;font-weight:900;margin:0 0 8px;color:#ff8a6e}
 @media(prefers-reduced-motion:reduce){.sl>i{transform:none;filter:none;transition:opacity .4s}}
 /* real map */
 .mapg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
@@ -184,22 +184,139 @@ nav.top .brand{display:inline-flex;align-items:center;min-height:40px;font-famil
 .slist{max-height:540px;overflow-y:auto;padding-right:4px}
 .shops li{grid-template-columns:14px minmax(0,1fr) auto}
 .dot{width:14px;height:14px;border-radius:50%}
-.leaflet-popup-content{font:15px/1.45 Karla,"Noto Sans TC",sans-serif;color:#2a1210}
+.leaflet-popup-content{font:15px/1.45 Nunito,"Noto Sans TC",sans-serif;color:#2a1210}
 .leaflet-popup-content b{font-size:17px}
 .mapfail{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--mute)}
 .rev{display:grid;gap:8px}
 .rev>div{display:grid;grid-template-columns:5.5em 12em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .tags span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.ringc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Playfair Display SC",Georgia,serif;font-weight:900;font-size:clamp(18px,3vw,24px);color:var(--green);text-align:center;line-height:1.1}
+.ringc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:clamp(18px,3vw,24px);color:var(--green);text-align:center;line-height:1.1}
 @media(max-width:860px){.mapg{grid-template-columns:minmax(0,1fr)}#lmap,.mapbox{height:420px;min-height:420px}.slist{max-height:360px}.rev>div{grid-template-columns:5.5em minmax(0,1fr)}.rev>div .meta{grid-column:1/-1}}
+/* deck-aligned sections */
+h1,h2{font-weight:900;letter-spacing:-.02em}
+.kick{font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--red);margin:0 0 6px;text-transform:uppercase}
+.hero .tag{font-weight:900;font-size:clamp(26px,3vw,38px);color:var(--red);line-height:1.12;margin:10px 0}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.vals div{background:var(--red);color:#f6e3cf;border-radius:14px;padding:10px 12px;font-size:13px}
+.vals .m{background:var(--mustard);color:#fff}
+.vals b{display:block;color:#fff;font-size:16px;font-weight:900}
+.bgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.bleft{background:var(--red);border-radius:24px;padding:clamp(22px,3vw,36px);color:#fff}
+.zhq{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(36px,4vw,48px);color:#fff;margin:10px 0}
+.nmh{color:var(--red);font-size:26px;font-weight:900}
+.mission{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.3;max-width:none}
+.pills3{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pills3 span{flex:1;min-width:8em;text-align:center;background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:8px 12px}
+.pills3 .m{background:var(--mustard)}
+.pills3.l span{flex:none;border-radius:999px;color:#3d2418;padding:8px 18px}
+.box.rust{background:var(--red);border-color:var(--red);color:#fff}
+.box.rust h3{color:#fff}
+.box.must{background:var(--mustard);border-color:var(--mustard);color:#3d2418}
+.brownbox{background:var(--brown)!important;border-color:var(--brown)!important;color:#fff}
+.brownbox h3{color:#fff}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center}
+.mm .box{font-size:19px;padding:24px}
+.mm h3{font-size:26px}
+.neq{display:grid;justify-items:center;gap:6px;color:var(--red);font-weight:900;text-transform:uppercase}
+.neq span{width:110px;height:110px;border-radius:50%;background:var(--mustard);color:#fff;display:grid;place-items:center;font-size:56px}
+.banner{background:var(--mustard);color:#fff;font-weight:800;font-size:clamp(17px,1.8vw,22px);text-align:center;border-radius:12px;padding:14px 18px;margin:18px 0 0;max-width:none}
+.banner.dark{background:var(--brown);font-weight:600}
+.vp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--red);color:#fff;border-radius:16px;margin-top:16px}
+.vp>div{padding:22px 24px;border-left:2px solid rgba(255,255,255,.4)}
+.vp>div:first-child{border:0}
+.vp h3{color:#fff;font-size:26px}
+.vp p{margin:6px 0 0;font-size:18px}
+.punch{color:var(--red);font-weight:800;font-size:clamp(19px,2vw,24px);text-align:center;margin:20px auto 0;max-width:none}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:none;border-top:1px solid var(--line);padding-top:8px}
+h2.sub{font-size:clamp(26px,3vw,36px);margin-top:60px}
+.g2b{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.stat{border-radius:18px;padding:18px 22px;color:#fff;font-size:16px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1.1}
+.stat.rust{background:var(--red)}
+.stat.must{background:var(--mustard)}
+.stat.brown{background:var(--brown)}
+.slope{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:200px;margin-top:12px}
+.slope>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;gap:4px}
+.slope i{display:block;background:var(--mustard);border-radius:8px 8px 0 0}
+.slope>div:last-child i{background:var(--red)}
+.slope b{font-size:26px;color:var(--red);font-weight:900}
+.slope span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.br{display:grid;grid-template-columns:minmax(6em,13em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:15px}
+.br>div{height:24px;background:color-mix(in srgb,var(--mustard) 18%,transparent);border-radius:6px;overflow:hidden}
+.br i{display:block;height:100%;background:var(--mustard)}
+.br i.hi{background:var(--red)}
+.br b{text-align:right;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.vt{position:relative;height:18px}
+.vt::before{content:"";position:absolute;left:12%;top:-4px;bottom:-4px;border-left:1.5px solid var(--mute)}
+.vt i{position:absolute;top:0;height:100%;background:#2f7d5b;border-radius:3px}
+.vt i.n{background:#c0645a}
+.vb b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:12px 0 0;display:grid;gap:14px;border-left:3px solid var(--mustard);padding-left:16px}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+.tl span{font-weight:900;color:var(--red);white-space:nowrap}
+.tl b{color:var(--red);font-size:18px}
+.bmc2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"kp ka vp cr cs" "kp kr vp ch cs" "co co co rv rv";gap:10px;margin-top:16px}
+.bmc2 h3{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.bmc2 .rust h3,.bmc2 .must h3{color:inherit}
+.bmc2 p{margin:6px 0 0}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:16px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:12px;margin-top:16px}
+.tier{background:var(--soft);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:grid;text-align:center;align-content:start;padding-bottom:16px;gap:4px}
+.tt{color:#fff;font-size:clamp(28px,3vw,40px);font-weight:900;padding:34px 8px;margin-bottom:8px}
+.tier span{font-size:14px;color:var(--mute)}
+.tier b{font-size:28px;font-weight:900}
+.huge{font-size:clamp(90px,12vw,160px);font-weight:900;color:var(--red);line-height:1}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:280px}
+.steps3>div{border-radius:10px;color:#fff;padding:14px;display:flex;flex-direction:column}
+.steps3 span{font-size:13px;font-weight:800;text-transform:uppercase;opacity:.9}
+.steps3 b{font-size:18px}
+.gtm{display:grid;grid-template-columns:9em repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.gtm.m3{grid-template-columns:9em repeat(3,minmax(0,1fr))}
+.who{background:var(--red);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;min-height:90px}
+.gtm h3{color:var(--red)}
+.gtm p{margin:4px 0 0;font-size:15px}
+.ops{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px;font-weight:700;font-size:18px}
+.ops li::before{content:"•";color:#f7c98a;margin-right:10px}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gg h3{color:var(--red)}
+.gg p{margin:4px 0 0;font-size:15px}
+.node5{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px;font-weight:800;color:var(--red);font-size:14px;text-align:center;width:28%;z-index:1;line-height:1.2;background:var(--bg);border-radius:10px;padding:2px 4px}
+.node5 i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--mustard);color:#3d2418;display:grid;place-items:center;font-weight:900}
+.ringc{color:var(--red)!important}
+.prom{display:grid;gap:10px;margin-top:10px}
+.prom>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:12px;padding:8px}
+.prom span{background:var(--red);color:#fff;border-radius:999px;text-align:center;font-weight:800;padding:8px}
+.prom span.m{background:var(--mustard);color:#3d2418}
+.ust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--red);color:#f6e3cf;border-radius:14px;margin-top:16px}
+.ust>div{padding:24px;border-left:2px solid rgba(255,255,255,.4)}
+.ust>div:first-child{border:0}
+.ust b{display:block;color:#fff;font-size:clamp(24px,2.6vw,34px);font-weight:900}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.tgl{border:2px solid var(--red)!important}
+.tgl>div,.tgr>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;font-weight:800;color:var(--red)}
+.tgl>div+div{border-top:1px solid var(--line)}
+.tg b{font-size:clamp(24px,2.6vw,32px);font-weight:900;white-space:nowrap}
+.tgr{display:grid;gap:8px}
+.tgr>div{background:var(--red);color:#fff;border-radius:10px;padding:12px 18px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+.road>div{border-top:12px solid var(--red);padding:16px 14px 0}
+.road>div:nth-child(even){border-top-color:var(--mustard)}
+.road b{color:var(--red);font-size:20px;font-weight:900}
+.road ul{margin:8px 0 0;padding-left:18px}
+@media(max-width:1020px){.bmc2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"vp vp" "cs cr" "ch kr" "ka kp" "rv co"}.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}.tiers>div:last-child{grid-column:1/-1}.gtm,.gtm.m3{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-column:1/-1;min-height:48px}.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){.mm,.vp,.ust,.bgrid,.g2b,.tg{grid-template-columns:minmax(0,1fr)}.vp>div,.ust>div{border-left:0;border-top:2px solid rgba(255,255,255,.4)}.vp>div:first-child,.ust>div:first-child{border:0}.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+@media(max-width:600px){.bmc2{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "cs" "cr" "ch" "kr" "ka" "kp" "rv" "co"}.tiers,.gg,.road,.flow{grid-template-columns:minmax(0,1fr)!important}.gtm,.gtm.m3{grid-template-columns:minmax(0,1fr)}.vals{grid-template-columns:minmax(0,1fr)}.steps3{height:220px}.br{grid-template-columns:7em minmax(0,1fr) 4.2em;font-size:13px}.prom>div{grid-template-columns:minmax(0,1fr)}.node5{font-size:12px}.node5 i{width:30px;height:30px}}
+
 /* sections */
 .alt{background:var(--soft)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px}
-.big{font-family:"Playfair Display SC";font-weight:800;font-size:44px;line-height:1;color:var(--red)}
+.big{font-family:Nunito;font-weight:800;font-size:44px;line-height:1;color:var(--red)}
 .val h3{color:var(--green)}
 .story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .glyph{font-family:"Noto Sans TC";font-weight:700;font-size:52px;line-height:1.05;color:var(--red);text-align:center}
@@ -221,12 +338,12 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .p-Mkt{background:light-dark(#e8e6ff,#22204a);color:light-dark(#3b34a8,#b8b2ff)}
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
 .flow .box{padding:14px}
-.flow b{font-family:"Playfair Display SC";font-size:22px;color:var(--red);display:block}
+.flow b{font-family:Nunito;font-size:22px;color:var(--red);display:block}
 .flow p{font-size:14px;margin:6px 0 8px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
 .sl{display:grid;gap:4px;margin-bottom:14px}
 .sl div{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-.sl output{font-family:"Playfair Display SC";font-size:20px;color:var(--red)}
+.sl output{font-family:Nunito;font-size:20px;color:var(--red)}
 .sl input{accent-color:var(--red);border:0;padding:0;min-height:30px}
 .isrow{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.5em 7.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .isrow .bar{height:16px;border-radius:4px;background:var(--red)}
@@ -266,18 +383,19 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap">
 <a class="brand" href="#top" aria-label="SIIDBAO home"><span class="nm sm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></a>
-<a href="#menu">Tonight's menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#how">How it works</a><a href="#model">Business model</a><a href="#revenue">Revenue</a><a href="#plan">Roadmap</a><a href="#team">Team</a><a href="#risk">Risks</a>
+<a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#brand">Brand</a><a href="#opportunity">Opportunity</a><a href="#market">Market</a><a href="#model">Model</a><a href="#finance">Finance</a><a href="#risk">Risks</a>
 </div></nav>
 
 <header class="hero band" id="top">
 <div class="wrap hgrid">
 <div>
+<p class="kick">Business plan · Group 7</p>
 <h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="nm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></h1>
-<p class="cap" id="cap" aria-live="off">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
-<p class="tag">Discover food. Treasure every bite.</p>
-<p class="lead">Unsold food from the shops around National Central University, 40–70% off, reserved online and picked up tonight.</p>
-<div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#map">Shops near NCU</a></div>
-<div class="hstats"><div><b>40–70%</b>off the original price</div><div><b>NT$59–129</b>Surprise Bag tiers</div><div><b>20%</b>commission, only on sales</div></div>
+<p class="cap" id="cap">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
+<p class="tag">Discover Food.<br>Treasure Every Bite.</p>
+<p class="lead">Food rescue × Local food discovery, starting around National Central University.</p>
+<div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#brand">Read the plan</a></div>
+<div class="vals"><div><b>RESCUE</b>Value every bite</div><div class="m"><b>DISCOVER</b>Find more than food</div><div><b>GROW</b>Create lasting value</div></div>
 </div>
 <figure class="hart"><svg viewBox="0 0 600 540" role="img" aria-label="Illustration: baos in a bamboo steamer with bread, a bento box and coffee">
 <defs>
@@ -288,7 +406,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <g id="bao"><circle cx="9" cy="12" r="62" fill="#3b0a0a" opacity=".22"/><circle r="62" fill="url(#bg1)"/><use href="#pl"/><use href="#pl" transform="rotate(60)"/><use href="#pl" transform="rotate(120)"/><use href="#pl" transform="rotate(180)"/><use href="#pl" transform="rotate(240)"/><use href="#pl" transform="rotate(300)"/><circle r="10" fill="#ebcd9a"/><ellipse cx="-24" cy="-26" rx="16" ry="9" fill="#fff" opacity=".7" transform="rotate(-35 -24 -26)"/></g>
 <path id="lf" d="M0 0C6-14 22-18 34-14 28-2 14 6 0 0z"/>
 </defs>
-<circle cx="300" cy="270" r="250" fill="#dc2626"/>
+<circle cx="300" cy="270" r="250" fill="#a8360e"/>
 <circle cx="300" cy="270" r="250" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-dasharray="2 18"/>
 <circle cx="318" cy="292" r="172" fill="#3b0a0a" opacity=".25"/>
 <circle cx="300" cy="270" r="172" fill="url(#st1)"/>
@@ -322,7 +440,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <rect x="-94" y="-66" width="180" height="122" rx="18" fill="#241413"/>
 <rect x="-84" y="-56" width="86" height="102" rx="10" fill="#fffdf7"/>
 <g fill="#241413"><ellipse cx="-62" cy="-30" rx="2.5" ry="1.5"/><ellipse cx="-40" cy="-12" rx="2.5" ry="1.5"/><ellipse cx="-20" cy="-38" rx="2.5" ry="1.5"/><ellipse cx="-56" cy="10" rx="2.5" ry="1.5"/><ellipse cx="-28" cy="24" rx="2.5" ry="1.5"/></g>
-<circle cx="-42" cy="-8" r="9" fill="#dc2626"/>
+<circle cx="-42" cy="-8" r="9" fill="#a8360e"/>
 <rect x="10" y="-56" width="66" height="46" rx="10" fill="#facc15"/>
 <path d="M18-42h50M18-28h50" stroke="#e0a800" stroke-width="3"/>
 <rect x="10" y="-2" width="66" height="48" rx="10" fill="#15803d"/>
@@ -331,8 +449,8 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <g transform="translate(112 96) rotate(-10)">
 <rect x="-6" y="-2" width="150" height="80" rx="12" fill="#3b0a0a" opacity=".2"/>
 <path d="M0 0h140v74H0l-18-37z" fill="#fffaf3"/>
-<circle cx="-2" cy="37" r="6" fill="#dc2626"/>
-<text x="70" y="38" text-anchor="middle" font-family="Playfair Display SC, Georgia, serif" font-weight="700" font-size="32" fill="#dc2626">NT$89</text>
+<circle cx="-2" cy="37" r="6" fill="#a8360e"/>
+<text x="70" y="38" text-anchor="middle" font-family="Playfair Display SC, Georgia, serif" font-weight="700" font-size="32" fill="#a8360e">NT$89</text>
 <text x="70" y="62" text-anchor="middle" font-family="Karla, sans-serif" font-weight="700" font-size="15" fill="#7c4a3a">Surprise Bag</text>
 </g>
 <use href="#lf" transform="translate(60 260) rotate(30)" fill="#fbbf24"/>
@@ -438,101 +556,240 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 </div>
 </section>
 
-<section class="band alt" id="how">
+<section class="band brandBand" id="brand">
+<div class="wrap bgrid">
+<div class="bleft">
+<p class="kick" style="color:#f6e3cf">The brand story</p>
+<h2 style="color:#fff;font-size:clamp(40px,5vw,60px)">Have you eaten?</h2>
+<p class="zhq">食飽吂？</p>
+<p style="color:#f6e3cf;font-size:18px">A Hakka greeting of warmth and care.</p>
+</div>
+<div>
+<h2 style="font-size:clamp(28px,3.4vw,40px)">A name with three meanings</h2>
+<div class="g2" style="margin-top:14px">
+<div class="box"><h3 class="nmh">SIID / 食</h3><p style="margin:0">Eat · Seed<br>Growth &amp; sustainability</p></div>
+<div class="box"><h3 class="nmh">BAO / 飽 · 寶</h3><p style="margin:0">Fullness · Treasure<br>Enjoyment &amp; discovery</p></div>
+</div>
+<p class="kick" style="margin-top:22px">Our mission</p>
+<p class="mission">Reduce food waste while making affordable dining more rewarding.</p>
+<div class="pills3"><span>RESCUE</span><span class="m">DISCOVER</span><span>GROW</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="opportunity">
 <div class="wrap">
-<h2>One order, six steps</h2>
-<p class="lead">Prepayment means merchants know demand before closing, and consumers see food before it's too late.</p>
-<div class="flow" id="flow" style="margin-top:18px"></div>
+<h2>Valuable food, missed opportunities</h2>
+<div class="mm" style="margin-top:18px">
+<div class="box rust"><h3>Supply side</h3><p style="margin:0">Unpredictable demand<br>Limited selling periods<br>Unsold food &amp; lost value</p></div>
+<div class="neq"><span>≠</span><b>Mismatch</b></div>
+<div class="box"><h3 style="color:var(--red)">Demand side</h3><p style="margin:0">Limited meal budgets<br>Dietary &amp; time constraints<br>Fragmented offer information</p></div>
+</div>
+<p class="banner">Good food does not always reach the right people at the right time.</p>
+<h2 style="margin-top:44px;font-size:clamp(28px,3.4vw,40px)">A marketplace that creates shared value</h2>
+<div class="vp">
+<div><h3>Consumers</h3><p>Affordable meals<br>More variety &amp; discovery</p></div>
+<div><h3>Merchants</h3><p>Recover surplus value<br>Reach new customers</p></div>
+<div><h3>Environment</h3><p>Reduce avoidable waste<br>Support SDG 12</p></div>
+</div>
+<p class="punch">Help good food find the right people.</p>
+</div>
+</section>
+
+<section class="band alt" id="market">
+<div class="wrap">
+<h2>Food waste in Taiwan: a persistent challenge</h2>
+<div class="g3" style="margin-top:18px">
+<div class="box"><span class="meta">Municipal food waste collected, 10,000 t</span>
+<div class="slope"><div><b>57.6</b><i style="height:140px"></i><span>2016</span></div><div><b>52.2</b><i style="height:127px"></i><span>2025</span></div></div>
+<p class="meta" style="margin:8px 0 0">Down about 9% in ten years, but not falling steadily.</p></div>
+<div class="stat rust"><b>521,830 t</b>Municipal collection (2025)</div>
+<div class="stat must"><b>53 kg</b>Per household per year (2026)</div>
+</div>
+<p class="punch">Awareness alone does not guarantee behaviour change.</p>
+<p class="src">Sources: Taiwan Ministry of Environment (2016–2025); 2026 household food-waste study. Municipal waste ≠ edible surplus available for resale.</p>
+
+<h2 class="sub">Food rescue is already practised at scale</h2>
+<div class="g2b">
+<div class="box"><span class="meta">7-ELEVEN i珍食 · reported food waste prevented (t)</span><div class="bars" id="sevenBars"></div></div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="stat rust"><b>+109%</b>food waste prevention, 2022–2025</div>
+<div class="box"><h3 style="color:var(--red)">FamilyMart 友善食光</h3><p style="margin:0">Time-based discounts</p></div>
+</div>
+</div>
+<p class="punch">If convenience stores already do this, why SIIDBAO?</p>
+<p class="src">Sources: 7-ELEVEN corporate-reported outcomes (2022–2025); FamilyMart 友善食光. Not an estimate of SIIDBAO's impact.</p>
+
+<h2 class="sub">Price opens the door; discovery may encourage trial</h2>
+<div class="g2b">
+<div class="box"><span class="meta">Feebee Food Rescue consumer survey · N = 500</span><div class="bars" id="feebeeBars"></div></div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="stat rust"><b>75.2%</b>willing to try unfamiliar merchants with attractive offers</div>
+<div class="box"><h3 style="color:var(--red)">Academic study (N = 418)</h3><p style="margin:0">Price discounts drive purchase intention.</p></div>
+</div>
+</div>
+<p class="punch">Discounts can also be an invitation to discover local businesses.</p>
+<p class="src">Sources: Feebee Food Rescue (2026, company survey); Foods (2026), near-expiry fresh meat study. Stated preferences, not proven SIIDBAO demand.</p>
+
+<h2 class="sub">Why NCU? A community we know, and a problem we have seen</h2>
+<div class="g2">
+<div class="box rust"><h3>Student pain points</h3><p style="margin:0;font-size:19px;font-weight:700;line-height:1.9">Limited time between classes<br>Price vs. convenience<br>Finding a suitable meal</p></div>
+<div class="box"><h3 style="color:var(--red)">Historical evidence</h3>
+<ol class="tl"><li><span>2017–24</span><div><b>“Food desert”</b><br>University reporting &amp; feasibility study</div></li><li><span>2025</span><div><b>Dining renovations</b><br>Student reports of queues and congestion</div></li><li><span>Nov 2025</span><div><b>Partial reopening</b><br>Some campus dining facilities reopened</div></li></ol></div>
+</div>
+<p class="punch">Pilot question: can surplus availability match students' meal times?</p>
+<p class="src">Sources: NCU university reports and dining feasibility material; public Dcard discussions (2025); NCU reopening announcement (Nov 2025).</p>
+
+<h2 class="sub">Beyond the campus: campus first, neighbourhoods next</h2>
+<div class="g2b">
+<div class="box"><span class="meta">Population change in 8 villages within 5 km of NCU, Dec 2024 → Dec 2025</span><div id="villBars" style="margin-top:10px"></div></div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="stat brown"><b>+11.3% / +1,336</b>Guoling 過嶺 (13,163 people)</div>
+<div class="stat must"><b>+8.5% / +547</b>Zhiba 芝芭 (6,946 people)</div>
+<div class="box"><b style="font-size:26px;color:var(--red)">1 km → 5 km</b><p style="margin:0">Initial merchant recruitment → potential expansion</p></div>
+</div>
+</div>
+<p class="src">Source: Taoyuan household registration records, Dec 2024–Dec 2025. Selected villages; preliminary, not a verified 5-km boundary or demand estimate.</p>
+
+<h2 class="sub">Why SIIDBAO? Not just cheaper food, a meal worth looking forward to</h2>
+<div class="g2">
+<div class="box"><h3 style="color:var(--red)">Convenience stores</h3><p style="margin:0">Affordable &amp; accessible<br>Familiar, quick choices<br>Established retail networks</p></div>
+<div class="box brownbox"><h3>SIIDBAO's proposed value</h3><p style="margin:0">Comparable budget<br>Local merchant variety &amp; discovery<br>Meals that fit personal preferences</p></div>
+</div>
+<p class="banner">Validate before expanding: consumer demand · merchant participation · repeat purchases</p>
+<p class="src">Positioning hypothesis; not a claim of unique features or proven superiority over existing food-rescue platforms.</p>
 </div>
 </section>
 
 <section class="band" id="model">
 <div class="wrap">
-<h2>A two-sided marketplace that earns only when food is sold</h2>
-<div class="g3" style="margin-top:18px">
-<div class="box"><div class="big">Students</div><h3>Get good food for less</h3><p style="margin:0">Matched to budget, diet, distance and pickup time, with new local shops to discover.</p></div>
-<div class="box"><div class="big" style="color:var(--green)">Shops</div><h3>Turn surplus into revenue</h3><p style="margin:0">Free sign-up, 15-minute setup, no annual fee. Less waste, fewer disposal costs, new regulars.</p></div>
-<div class="box"><div class="big" style="color:var(--gold)">SDG 12</div><h3>Waste less food</h3><p style="margin:0">Leftovers that still don't sell go to a partner food bank. Seed points turn meals saved into trees planted.</p></div>
+<h2>Business model canvas: a two-sided local marketplace</h2>
+<div class="bmc2">
+<div class="box" style="grid-area:kp"><h3>Key partners</h3><p>Local merchants<br>NCU offices<br>Payment apps<br>Food banks · NGO</p></div>
+<div class="box" style="grid-area:ka"><h3>Key activities</h3><p>Merchant onboarding<br>Food safety checks</p></div>
+<div class="box" style="grid-area:kr"><h3>Key resources</h3><p>Matching platform<br>Merchant network</p></div>
+<div class="box rust" style="grid-area:vp"><h3>Value proposition</h3><p><b style="font-size:24px">Good food, <span style="color:#f7c98a">40–70% off</span></b><br>matched to budget, diet, time and place<br><b>Merchants:</b> surplus → revenue<br><b>Society:</b> less waste</p></div>
+<div class="box" style="grid-area:cr"><h3>Relationships</h3><p>Pickup alerts<br>Ratings · Seed points</p></div>
+<div class="box" style="grid-area:ch"><h3>Channels</h3><p>Web app + LINE<br>In-store pickup</p></div>
+<div class="box" style="grid-area:cs"><h3>Customers</h3><p>NCU students<br>Young professionals<br>Shops within 1 km</p></div>
+<div class="box" style="grid-area:co"><h3>Cost structure</h3><p>Platform · marketing · cloud · food safety &amp; insurance</p></div>
+<div class="box must" style="grid-area:rv"><h3>Revenue streams</h3><p><b style="font-size:22px">20% commission</b> per completed order</p></div>
 </div>
-<div class="g2" style="margin-top:28px;align-items:center">
-<div>
-<h3 style="font-size:24px;margin-bottom:10px">How SIIDBAO makes money</h3>
-<div class="rev">
-<div><span class="pill p-Mer">Pilot</span><b>20% commission</b><span class="meta">on each completed order, below Too Good To Go's 25% in the UK</span></div>
-<div><span class="pill p-Ops">Growth</span><b>Featured listings</b><span class="meta">paid placement in results and slow-hour alerts</span></div>
-<div><span class="pill p-Tech">Later</span><b>Data dashboard</b><span class="meta">monthly surplus and sell-through reports for merchants</span></div>
-<div><span class="pill p-Tech">Later</span><b>Sustainability reports</b><span class="meta">verified meals-saved figures for chains and brands</span></div>
+
+<h2 class="sub" id="how">How it works: four steps from surplus to pickup</h2>
+<div class="flow" id="flow"></div>
+<p class="banner dark"><b style="color:#f7c98a">Prepaid orders:</b> no no-shows · demand known before closing · auto-refund if food runs out</p>
+
+<h2 class="sub">Surprise Bags: flexibility for merchants, certainty for consumers</h2>
+<div class="tiers">
+<div class="tier"><div class="tt" style="background:var(--red)">NT$59</div><span>worth at least</span><b style="color:var(--red)">NT$118</b><span>2× the price</span></div>
+<div class="tier"><div class="tt" style="background:var(--mustard)">NT$89</div><span>worth at least</span><b style="color:var(--gold)">NT$178</b><span>2× the price</span></div>
+<div class="tier"><div class="tt" style="background:var(--brown)">NT$129</div><span>worth at least</span><b>NT$258</b><span>2× the price</span></div>
+<div style="display:grid;gap:10px;align-content:start">
+<div class="box rust"><span class="kick" style="color:#f7c98a">Every bag shows</span><p style="margin:6px 0 0;font-weight:700;line-height:1.9">✓ Food category<br>✓ Vegetarian or not<br>✓ Allergens<br>✓ Best-by time</p></div>
+<div class="box"><b>Named items:</b> ≤ 60% of the original price</div>
+<div class="box"><b>Wrong contents?</b> Automatic refund</div>
 </div>
-<h3 style="font-size:24px;margin:22px 0 10px">Price rules</h3>
-<ul class="clean">
-<li><b>Surprise Bag:</b> NT$59, 89 or 129, with contents worth at least twice the price.</li>
-<li><b>Named item:</b> at most 60% of the original price.</li>
-<li><b>Labels on every listing:</b> vegetarian or not, allergens, best-by time. Contents that don't match get an automatic refund.</li>
-</ul>
 </div>
-<div>
+
+<h2 class="sub">Revenue model: we earn only when food sells</h2>
+<div class="g2" style="align-items:end">
+<div><div class="huge">20%</div><p style="font-size:22px;font-weight:800;margin:0 0 12px">commission per completed order</p><div class="pills3 l"><span class="m">Free sign-up</span><span class="m">No annual fee</span></div><p class="meta" style="margin-top:10px">Benchmark: Too Good To Go charges 25% on higher-priced UK bags.</p></div>
+<div class="steps3"><div style="height:42%;background:var(--red)"><span>Pilot</span><b>Commission</b></div><div style="height:66%;background:var(--mustard)"><span>Growth</span><b>Featured listings</b></div><div style="height:100%;background:var(--brown)"><span>Later</span><b>Data &amp; ESG reports</b></div></div>
+</div>
+
+<h2 class="sub">Go-to-market: local shops worth discovering</h2>
+<div class="gtm">
+<div class="who">Students</div>
+<div class="box"><h3>Ambassadors</h3><p>10–15 peers, referral codes</p></div>
+<div class="box"><h3>NT$39 first order</h3><p>Launch week at dorms</p></div>
+<div class="box"><h3>Shop stories</h3><p>IG · Threads · Dcard</p></div>
+<div class="box"><h3>Seed points</h3><p>Rewards for referrals</p></div>
+</div>
+<div class="gtm m3">
+<div class="who">Merchants</div>
+<div class="box"><h3>Door-to-door</h3><p>Within 1 km, bakeries first</p></div>
+<div class="box"><h3>15-min setup</h3><p>Free sign-up</p></div>
+<div class="box"><h3>QR stand</h3><p>Promotes us at the counter</p></div>
+</div>
+<p class="banner dark"><b style="color:#f7c98a">Channels</b> &nbsp; Pilot: web app + LINE → in-store pickup &nbsp;·&nbsp; Later: native app · shared pickup points</p>
+
+<h2 class="sub">Operations &amp; team: safe, same-day, one owner per function</h2>
+<div class="g2">
+<div class="box rust"><span class="kick" style="color:#f7c98a">Food safety &amp; operations</span><ul class="ops"><li>Same day, within date</li><li>No raw seafood or chilled dairy (pilot)</li><li>Allergens on every listing</li><li>Complaint → refund → merchant review</li><li>Unsold food → food bank</li></ul></div>
+<div class="g2" id="roles" style="gap:12px"></div>
+</div>
+
+<h2 class="sub">Partnerships: every partner gives and gets</h2>
+<div class="gg" id="gg"></div>
+
+<h2 class="sub">Functional integration: every function aims at one neighbourhood first</h2>
+<div class="g2" style="align-items:center">
 <div class="ring" id="ring">
-<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--green)" stroke-width=".7" stroke-dasharray="2.2 1.6" opacity=".8"/><defs><path id="ah" d="M-2.6-2.6L2.6 0-2.6 2.6z" fill="var(--green)"/></defs><use href="#ah" transform="translate(75.46 24.54) rotate(45)"/><use href="#ah" transform="translate(75.46 75.46) rotate(135)"/><use href="#ah" transform="translate(24.54 75.46) rotate(225)"/><use href="#ah" transform="translate(24.54 24.54) rotate(315)"/></svg>
-<div class="tok" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)"></div>
-<div class="node" style="left:50%;top:14%">More shops near campus</div>
-<div class="node" style="left:86%;top:50%;width:34%">More choice, more orders</div>
-<div class="node" style="left:50%;top:86%">Higher sell-through, shops list daily</div>
-<div class="node" style="left:14%;top:50%;width:34%">More data, better matching</div>
-<div class="ringc">The density<br>flywheel</div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--red)" stroke-width=".8"/><defs><path id="ah" d="M-2.4-2.4L2.4 0-2.4 2.4z" fill="var(--red)"/></defs><use href="#ah" transform="translate(71.2 20.9) rotate(36)"/><use href="#ah" transform="translate(84.2 61.1) rotate(108)"/><use href="#ah" transform="translate(50 86) rotate(180)"/><use href="#ah" transform="translate(15.8 61.1) rotate(252)"/><use href="#ah" transform="translate(28.8 20.9) rotate(324)"/></svg>
+<div class="tok" style="position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--bg)"></div>
+<div class="node5" style="left:50%;top:14%"><i>1</i>More merchants</div>
+<div class="node5" style="left:84%;top:38%"><i>2</i>More choice</div>
+<div class="node5" style="left:71%;top:82%"><i>3</i>More orders</div>
+<div class="node5" style="left:29%;top:82%"><i>4</i>Higher sell-through</div>
+<div class="node5" style="left:16%;top:38%"><i>5</i>Better matching</div>
+<div class="ringc">Density<br>first</div>
 </div>
-<p class="meta" style="text-align:center;margin:10px auto 0">Every function focuses on one neighbourhood first, then copies the playbook to a second campus.</p>
+<div>
+<span class="kick">One promise, several functions</span>
+<div class="prom"><div><span>Affordable</span>Price tiers · price caps · budget filter</div><div><span class="m">Safe</span>Verification · labels · auto-refund</div><div><span>Discoverable</span>Shop stories · personal ranking</div><div><span class="m">Meaningful</span>Seed points · donations · meals saved</div></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band alt" id="revenue">
+<section class="band alt" id="finance">
 <div class="wrap">
-<h2>Pilot revenue calculator</h2>
-<p class="lead">Move the sliders. The income lines use the cost structure from our financial plan.</p>
+<h2>U-start funding</h2>
+<p class="lead">Taiwan Ministry of Education, Youth Development Administration. Teams that meet program requirements keep their equity and do not repay the grants.</p>
+<div class="ust">
+<div><b>NT$500,000</b>The first stage provides a startup grant to the team.</div>
+<div><b>NT$300,000</b>University support includes mentoring and incubation.</div>
+<div><b>Up to NT$1 million</b>Outstanding teams can earn a second-stage grant.</div>
+</div>
+
+<h2 class="sub">Projected finance and revenue calculator</h2>
+<p class="lead">Net income margin 26.4%. Move the sliders to see what it means in New Taiwan dollars.</p>
 <div class="calc" style="margin-top:14px">
 <div class="box">
-<div class="sl"><div><span>Active merchants</span><output id="oM"></output></div><input type="range" id="cM" min="5" max="100" value="20"></div>
-<div class="sl"><div><span>Bags listed per merchant per day</span><output id="oB"></output></div><input type="range" id="cB" min="1" max="20" value="6"></div>
-<div class="sl"><div><span>Sell-through rate</span><output id="oS"></output></div><input type="range" id="cS" min="30" max="100" value="75"></div>
-<div class="sl"><div><span>Average order price (NT$)</span><output id="oP"></output></div><input type="range" id="cP" min="59" max="129" step="5" value="89"></div>
+<div class="sl"><div><span>Active merchants</span><output id="oM"></output></div><input type="range" id="cM" min="5" max="250" step="5" value="20"></div>
+<div class="sl"><div><span>Orders per merchant per day</span><output id="oB"></output></div><input type="range" id="cB" min="0.5" max="20" step="0.5" value="6"></div>
+<div class="sl"><div><span>Share of listed food sold</span><output id="oS"></output></div><input type="range" id="cS" min="30" max="100" value="75"></div>
+<div class="sl"><div><span>Average order value (NT$)</span><output id="oP"></output></div><input type="range" id="cP" min="40" max="130" step="5" value="90"></div>
 <div class="sl"><div><span>Commission rate</span><output id="oC"></output></div><input type="range" id="cC" min="10" max="30" value="20"></div>
 <div class="sl"><div><span>Operating days per month</span><output id="oD"></output></div><input type="range" id="cD" min="20" max="30" value="26"></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-pre="pilot">Pilot preset</button><button class="btn o" data-pre="growth">Growth preset</button><button class="btn o" data-pre="tgtg">At 25% like TGTG</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-pre="target">Six-month targets</button><button class="btn o" data-pre="pilot">Small pilot</button><button class="btn o" data-pre="tgtg">At 25% like TGTG</button></div>
 </div>
 <div>
 <div class="kpis" id="calcK"></div>
 <div class="box" style="margin-top:14px" id="isBox"></div>
 </div>
 </div>
-</div>
-</section>
 
-<section class="band" id="plan">
-<div class="wrap">
-<h2>Start small, grow by density</h2>
-<div class="g3" style="margin-top:18px">
-<div class="stage s1"><h3>Pilot · NCU</h3><ul><li>Mobile web app + LINE Official Account</li><li>In-store pickup, no delivery</li><li>10–15 campus ambassadors, “Have you eaten?” launch week, first order NT$39</li><li>Door-to-door sign-up of shops within 1 km</li></ul></div>
-<div class="stage s2"><h3>Growth</h3><ul><li>Native iOS / Android app</li><li>Featured listings</li><li>Part-time developer; merchant success associate past 50 shops</li></ul></div>
-<div class="stage s3"><h3>Later</h3><ul><li>Second campus with a local city lead</li><li>Pickup points near dorms</li><li>Data dashboards and sustainability reports</li></ul></div>
+<h2 class="sub">Six-month targets</h2>
+<div class="tg">
+<div class="box tgl"><div><span>Monthly active merchants</span><b>200</b></div><div><span>Registered users</span><b>5,000</b></div><div><span>Completed orders</span><b>10,000</b></div><div><span>Average order value</span><b>NT$60</b></div></div>
+<div class="tgr"><div><span>Share of listed food sold</span><b>≥70%</b></div><div><span>30-day repeat purchase rate</span><b>≥30%</b></div><div><span>Customer satisfaction</span><b>≥90%</b></div><div><span>Surplus rescued</span><b>≥2,000 kg</b></div></div>
 </div>
-</div>
-</section>
 
-<section class="band alt" id="team">
-<div class="wrap">
-<h2>Four founders, one function each</h2>
-<div class="g4" style="margin-top:18px" id="roles"></div>
-<div class="g2" style="margin-top:16px">
-<div class="box"><h3>Key partners</h3><div class="tags"><span>Local shops</span><span>NCU student affairs</span><span>NCU sustainability office</span><span>LINE Pay · JKOPay</span><span>Food banks · community fridges</span><span>Tree-planting NGO</span><span>Insurance provider</span><span>U-start incubator</span></div></div>
-<div class="box"><h3>Funding: U-start</h3><p style="margin:0">Ministry of Education grant for student teams: NT$300,000 in stage one, up to NT$1,000,000 more in stage two (NT$1.5M maximum). Non-repayable, no equity given up. We apply as a Social Enterprise.</p></div>
+<h2 class="sub">Roadmap</h2>
+<div class="road">
+<div><b>Business Planning</b><ul><li>Market research</li><li>Business model design</li><li>Funding and resource allocation</li></ul></div>
+<div><b>Platform Development</b><ul><li>Merchant onboarding</li><li>Core feature integration</li></ul></div>
+<div><b>Testing &amp; Optimization</b><ul><li>Small-scale market testing</li><li>Customer feedback collection</li><li>Platform and service optimization</li></ul></div>
+<div><b>Commercial Launch</b><ul><li>Merchant and customer expansion</li><li>KPI monitoring and profitability</li></ul></div>
 </div>
 </div>
 </section>
 
 <section class="band" id="risk">
 <div class="wrap">
-<h2>Main risks and how we handle them</h2>
+<h2>Risks and strategies</h2>
 <div class="chips" id="rchips"></div>
 <div class="risk" id="rlist"></div>
 </div>
@@ -542,17 +799,16 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <div class="wrap g2">
 <div>
 <p class="fname"><span class="nm sm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></p>
-<p>Discover food. Treasure every bite. A better future can begin with asking “Have you eaten?”</p>
-<p style="opacity:.75">Business plan project. Shops and listings in the app demo are sample data; the map shows real shops, none of which are partners yet.</p>
+<p>Discover Food. Treasure Every Bite. Business plan, Group 7.</p>
+<p style="opacity:.75">Shops and listings in the app demo are sample data. The map shows real shops, none of which are partners yet. Section sources are listed under each chart.</p>
 </div>
 <div>
-<b>Sources</b>
+<b>Other sources</b>
 <ul class="clean" style="margin-top:6px">
 <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. Shop list retrieved December 2026.</li>
 <li>Too Good To Go, “Profit from your surplus”. <a href="https://toogoodtogo.com/en-ca/business">toogoodtogo.com/en-ca/business</a></li>
 <li>Startups.co.uk: UK fee of 25% for bags over £4.40. <a href="https://startups.co.uk/?p=164264">startups.co.uk/?p=164264</a></li>
 <li>Too Good To Go, “Our impact calculation”: 2.7 kg CO₂e per meal saved. <a href="https://www.toogoodtogo.com/en-gb/about-us/our-impact-calculation">toogoodtogo.com/en-gb/about-us/our-impact-calculation</a></li>
-<li>數位時代, Tasteme 預訂排隊機制. <a href="https://www.bnext.com.tw/article/68023/tasteme">bnext.com.tw/article/68023/tasteme</a></li>
 </ul>
 </div>
 </div>
@@ -705,18 +961,13 @@ $('#mMsg').innerHTML=`<div class="msg ok">Published. “${esc(l.title)}” is no
 $('#feed').scrollTop=0});
 
 /* six steps */
-const FLOW=[['List','Before the daily cutoff (e.g. 15:00), the merchant posts expected surplus as a Surprise Bag or named items, with quantity, value, price, allergens and pickup window.','Operations','Ops'],
-['Match','Listings shown by distance and pickup time, ranked by budget and diet, with alerts to nearby users who saved that shop.','Product / tech','Tech'],
-['Reserve & pay','The consumer reserves and pays online. Prepayment protects against no-shows and gives an early read of demand.','Product / tech','Tech'],
-['Confirm','Near closing, the merchant confirms or adjusts quantities. Unfulfilled bags are refunded automatically.','Operations','Ops'],
-['Pick up','The consumer shows an order code in store within the window. Food leaves the shop the same day.','Merchant','Mer'],
-['Review & learn','The consumer rates the order and earns Seed points. The platform records meals saved, sell-through and pickup rates.','Marketing / data','Mkt']];
+const FLOW=[['List','Posts surplus by 3 p.m.','Operations','Ops'],['Match','Ranked by diet, distance and time','Platform','Tech'],['Pay & Confirm','Prepaid; merchant confirms at closing','Merchant','Mer'],['Pick Up','Same day, show order code','Consumer','Mkt']];
 $('#flow').innerHTML=FLOW.map(([a,b,c,d],i)=>`<div class="box"><b>${i+1}. ${a}</b><p>${b}</p><span class="pill p-${d}">${c}</span></div>`).join('');
 
 /* calculator */
-const IS=[['Operating revenue',100,'tot'],['Cost of revenue',5,''],['Gross profit',95,'tot'],['Operating costs',30,'sub'],['Software & platform development',10,'sub'],['Marketing & advertising',13,'sub'],['Cloud & server services',3,'sub'],['Food safety & insurance',3,'sub'],['Administrative expenses',3,'sub'],['Total operating expenses',62,''],['Operating income',33,'tot'],['Income tax (20%)',6.6,''],['Net income',26.4,'tot']];
+const IS=[['Operating revenue',100,'tot'],['Cost of revenue',5,''],['Gross profit',95,'tot'],['Salaries',20,'sub'],['Marketing & advertising',13,'sub'],['Platform development',10,'sub'],['Promotion & quality management',10,'sub'],['Cloud services',3,'sub'],['Food safety & insurance',3,'sub'],['Administration',3,'sub'],['Total operating expenses',62,''],['Operating income',33,'tot'],['Income tax (20%)',6.6,''],['Net income',26.4,'tot']];
 const isRows=rev=>IS.map(([n,p,c])=>`<div class="isrow ${c}"><span>${n}</span><div><div class="bar" style="width:${p}%"></div></div><span>${p}%</span><span>${rev==null?'':'NT$'+fmt(rev*p/100)}</span></div>`).join('');
-const PRE={pilot:{cM:20,cB:6,cS:75,cP:89,cC:20,cD:26},growth:{cM:60,cB:8,cS:85,cP:95,cC:20,cD:28},tgtg:{cC:25}};
+const PRE={target:{cM:200,cB:0.5,cS:70,cP:60,cC:20,cD:26},pilot:{cM:20,cB:6,cS:75,cP:90,cC:20,cD:26},tgtg:{cC:25}};
 const calc=()=>{const v=id=>+$('#'+id).value;const M=v('cM'),B=v('cB'),Sr=v('cS'),P=v('cP'),C=v('cC'),D=v('cD');
 $('#oM').textContent=M;$('#oB').textContent=B;$('#oS').textContent=Sr+'%';$('#oP').textContent='NT$'+P;$('#oC').textContent=C+'%';$('#oD').textContent=D;
 const orders=M*B*Sr/100*D,gmv=orders*P,rev=gmv*C/100;
@@ -731,21 +982,26 @@ $('#roles').innerHTML=[['CEO / Business development','Strategy, merchant partner
 ['Marketing & community lead','Brand, social media, ambassadors, user retention','New users, repeat purchase rate'],
 ['Operations & food safety lead','Merchant onboarding, food safety checks, customer service, leftover donations','Sell-through, pickup and complaint rates']]
 .map(([a,b,c])=>`<div class="box"><h3>${a}</h3><p style="font-size:15px">${b}</p><div class="meta"><b>KPIs:</b> ${c}</div></div>`).join('');
-const RISKS=[['Food safety','食品安全風險','Foodborne illness, legal liability, reputational damage','Verify merchants, monitor expiry dates, food safety protocols, liability insurance','High'],
-['Insufficient merchant participation','商家參與不足','Limited product availability and food supply','Free registration, simple listing, show the financial benefit of reducing waste','High'],
-['Low consumer adoption','消費者使用率不足','Low transaction volume and revenue','Campus marketing, referral programs, introductory discounts','High'],
-['Financial','財務風險','Cash shortages and operating losses','Emergency cash reserves, cash-flow monitoring, cost control','High'],
-['Supply-demand imbalance','供需失衡','Unsold food and low transaction efficiency','Real-time inventory, location-based alerts, dynamic pricing','Medium'],
-['Technical','技術風險','Downtime, failed transactions, data loss','Regular testing, cloud backups, stronger cybersecurity','Medium'],
-['Competition','市場競爭風險','Loss of customers and merchant partners','Localised service, exclusive partnerships, better user experience','Medium'],
-['Reputation','商譽風險','Negative reviews and declining trust','Review system, complaint procedure, refund policy','Low']];
+const RISKS=[['Food safety','食品安全風險','Foodborne illness, legal liability, reputational damage','Verify merchants, check expiration dates and carry liability insurance.','High'],
+['Low merchant participation','商家參與不足','Too little food on the platform','Offer free registration and incentives. Make it easier for merchants to list food.','High'],
+['Low customer adoption','消費者使用率不足','Low transaction volume and revenue','Promote the service on campus and offer referral rewards and discounts.','High'],
+['Cash shortages','財務風險','Cash shortages and operating losses','Maintain a cash reserve, track cash flow and control spending.','High'],
+['System failures','技術風險','Downtime, failed transactions, data loss','Test the platform, back up data in the cloud and strengthen cybersecurity.','Medium'],
+['Competition','市場競爭風險','Loss of customers and merchant partners','Tailor services to local needs, form exclusive partnerships and simplify the app.','Medium']];
 let RL='All';
-const rRender=()=>{$('#rchips').innerHTML=['All','High','Medium','Low'].map(x=>`<button class="chip" data-lv="${x}" aria-pressed="${x===RL}">${x}${x==='All'?'':' ('+RISKS.filter(r=>r[4]===x).length+')'}</button>`).join('');
+const rRender=()=>{$('#rchips').innerHTML=['All','High','Medium'].map(x=>`<button class="chip" data-lv="${x}" aria-pressed="${x===RL}">${x}${x==='All'?'':' ('+RISKS.filter(r=>r[4]===x).length+')'}</button>`).join('');
 $('#rlist').innerHTML=RISKS.filter(r=>RL==='All'||r[4]===RL).map(([a,z,b,c,l])=>`<div class="box lv-${l}"><div class="rh"><h3>${a}</h3><span class="pill ${l==='High'?'p-Mer':l==='Medium'?'p-Tech':'p-Ops'}">${l}</span></div><div class="meta" style="font-family:'Noto Sans TC'">${z}</div><p style="margin:8px 0 6px;font-size:15px"><b>Impact:</b> ${b}</p><p style="margin:0;font-size:15px"><b>Mitigation:</b> ${c}</p></div>`).join('')};
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b){RL=b.dataset.lv;rRender()}});
 
 const tick=()=>{const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 tick();setInterval(tick,30000);
+/* deck charts */
+const barRows=(rows,max,hi)=>rows.map(([l,v,t],i)=>`<div class="br"><span>${l}</span><div><i class="${hi(i)?'hi':''}" style="width:${v/max*100}%"></i></div><b>${t}</b></div>`).join('');
+$('#sevenBars').innerHTML=barRows([['2022',9780,'9,780'],['2023',13723,'13,723'],['2024',17867,'17,867'],['2025',20473,'20,473']],20473,i=>i===3);
+$('#feebeeBars').innerHTML=barRows([['Walking-distance preference',77.8,'77.8%'],['Freshness considered',66.2,'66.2%'],['Discount as top factor',64.6,'64.6%'],['Evening search / purchase',46.2,'46.2%']],100,i=>i===2);
+$('#villBars').innerHTML=[['過嶺里',1336],['芝芭里',547],['月眉里',165],['五權里',25],['山東里',-12],['五福里',-61],['高雙里',-65],['三民里',-94]].map(([n,v])=>{const w=Math.abs(v)/1336*85;return `<div class="vb"><span>${n}</span><div class="vt"><i class="${v<0?'n':''}" style="left:${v<0?12-w:12}%;width:${Math.max(w,.6)}%"></i></div><b>${v>0?'+':''}${v.toLocaleString('en-US')}</b></div>`}).join('');
+$('#gg').innerHTML=[['Merchants','Supply & pickup','Revenue, new customers'],['NCU','Campus access','Sustainability goals'],['Payment apps','Trusted checkout','Young users'],['Food banks','Take unsold food','More donations'],['Tree NGO','Seed-point trees','Funding, exposure'],['Insurer · U-start','Cover & grants','New segment, case']].map(([a,b,c])=>`<div class="box"><h3>${a}</h3><p><b>Gives:</b> ${b}</p><p><b>Gets:</b> ${c}</p></div>`).join('');
+
 renderAll();mCheck();calc();rRender();
 /* animated name: SIID -> 食, BAO -> 寶 -> 飽 */
 const CAP=['Siidbao comes from the Hakka 食飽: to have eaten well.','SIID becomes 食: to eat, and an echo of the English “seed”.','BAO becomes 寶: the hidden treasure in good food.','BAO becomes 飽: the joy of a full belly.'];
@@ -755,7 +1011,7 @@ nmTick();setInterval(nmTick,2300);
 
 /* real shops near NCU, from OpenStreetMap (ODbL) */
 const NCU=[24.96844,121.19155];
-const TY={b:['Bakery','#ca8a04'],c:['Café & drinks','#7c3aed'],r:['Restaurant','#dc2626'],f:['Fast food','#0f766e']};
+const TY={b:['Bakery','#c98e3a'],c:['Café & drinks','#6d4aa8'],r:['Restaurant','#a8360e'],f:['Fast food','#2f6f6a']};
 const SH=[['奇東麵包店','b',24.9605045,121.1900062,'中央路'],
 ['小木屋鬆餅','c',24.9699622,121.1934112,'百花川松林步道'],['夏克奶茶','c',24.9650597,121.1935441,'五興路'],['路易莎咖啡','c',24.9670159,121.1906809,'中央路'],['胡思咖啡','c',24.9645339,121.1912451,'中央路216巷'],
 ['山丘餐廳','r',24.960759,121.1909668,'民族路二段'],['小木屋','r',24.9671565,121.1907715,'中央路'],['熱浪島南洋蔬食茶堂','r',24.9637943,121.1917052,'中央路216巷86弄'],['歐姆萊斯','r',24.9642892,121.1907476,'中央路'],['福陞 紅油炒手','r',24.9641931,121.1904657,'中央路145巷'],['福泉豆花','r',24.9652901,121.1909283,'中央路'],['熟檸檬食肆','r',24.9644392,121.1908222,'中央路216巷'],['秘密基地','r',24.9647544,121.190944,'中央路'],['東東生鮮手工大水餃','r',24.9651315,121.1935441,'五興路'],['萊姆斯早午餐','r',24.9640076,121.1905813,'中央路'],['火靠窯Pizza','r',24.9642038,121.1929864,'五興路331巷'],['太祖魷魚羹','r',24.9642216,121.193044,'五興路331巷'],['達啵廚房','r',24.9641934,121.1906961,'中央路'],['惟客早餐店','r',24.964046,121.1905677,'中央路'],['27秀梅','r',24.9650788,121.1908682,'中央路'],['真功夫 蔥抓餅','r',24.9649057,121.1932544,'五興路331巷'],['滷味居','r',24.9643972,121.1908039,'中央路'],['白胡子牛排館','r',24.9641071,121.1905676,'中央路'],['饌食園','r',24.9652433,121.1935428,'五興路'],['京城韓式湯飯','r',24.9642449,121.1931822,'五興路331巷'],['八哥重慶酸辣粉','r',24.9637904,121.1907507,'中央路'],['一億園','r',24.965017,121.1935452,'五興路'],['一品鍋','r',24.965465,121.1936786,'五興路'],['漢林大漢堡','r',24.9645276,121.1906021,'中央路149巷'],['大中央厚切牛排','r',24.9647076,121.1907025,'中央路'],['雞排車','r',24.964927,121.1935696,'五興路'],['7餐(松果餐廳)','r',24.9656094,121.1954196,'中大路300號'],['麥味登','r',24.9653458,121.1935377,'五興路'],['馬爾波咖啡','r',24.9638284,121.1907406,'中央路'],['傻師傅湯包','r',24.9646998,121.1933577,'五興路331巷'],['麥堡堡早點','r',24.9649972,121.1908195,'中央路'],['山頂洞人','r',24.9650501,121.1936381,'五興路'],['內卡小館','r',24.9643271,121.1931162,'五興路331巷'],['韓林','r',24.9645569,121.1932753,'五興路331巷'],['健康美食館','r',24.9647964,121.1909519,'中央路'],["Daddy's美式餐廳",'r',24.9636874,121.1907647,'中央路'],['幸福小館','r',24.9649518,121.1908049,'中央路'],['香恬園','r',24.9654007,121.193671,'五興路'],['香城燒臘','r',24.9648861,121.1935238,'五興路331巷'],['饕客滷味','r',24.9651912,121.1935423,'五興路337號'],
@@ -766,9 +1022,9 @@ const popup=s=>{const d=document.createElement('div');const b=document.createEle
 if(window.L){
 MAP=L.map('lmap',{scrollWheelZoom:false}).setView([24.9655,121.1922],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
-L.circle(NCU,{radius:1000,color:'#dc2626',weight:2,dashArray:'6 6',fill:false}).addTo(MAP);
-L.circle(NCU,{radius:500,color:'#dc2626',weight:2,dashArray:'6 6',fillColor:'#dc2626',fillOpacity:.06}).addTo(MAP);
-L.circleMarker(NCU,{radius:11,color:'#fff',weight:3,fillColor:'#ca8a04',fillOpacity:1}).addTo(MAP).bindTooltip('National Central University 中央大學',{permanent:true,direction:'top',offset:[0,-10]});
+L.circle(NCU,{radius:1000,color:'#a8360e',weight:2,dashArray:'6 6',fill:false}).addTo(MAP);
+L.circle(NCU,{radius:500,color:'#a8360e',weight:2,dashArray:'6 6',fillColor:'#a8360e',fillOpacity:.06}).addTo(MAP);
+L.circleMarker(NCU,{radius:11,color:'#fff',weight:3,fillColor:'#5c2a1a',fillOpacity:1}).addTo(MAP).bindTooltip('National Central University 中央大學',{permanent:true,direction:'top',offset:[0,-10]});
 SH.forEach(s=>{MK[s.i]=L.circleMarker([s.la,s.lo],{radius:7,color:'#fff',weight:2,fillColor:TY[s.t][1],fillOpacity:.95}).addTo(MAP).bindPopup(popup(s))});
 }else{$('#lmap').innerHTML='<div class="mapfail">The interactive map could not load here. Open the site on GitHub Pages to see it.</div>'}
 const mapRender=()=>{const list=SH.filter(s=>MF==='all'||s.t===MF);
