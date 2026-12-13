@@ -91,6 +91,7 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .chip.pay{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px;font-weight:700;font-size:14px;color:var(--ink)}
 .chip.pay svg{width:20px;height:20px;flex:none}
+.chip.pay>*{pointer-events:none}
 .chip.pay[aria-pressed=true]{background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);color:var(--ink);border:2px solid var(--green);box-shadow:inset 0 1px 0 var(--gl-hi),0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
 .code{font-family:"SF Pro Rounded",ui-rounded,"Karla",system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:.18em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);text-align:center;line-height:1;padding:14px 0 14px .18em;margin:0 auto;width:min(100%,240px);border-radius:20px;background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);border:1px solid var(--gl-bd);box-shadow:inset 0 1px 0 var(--gl-hi),0 8px 24px var(--gl-sh)}
 /* panel */
@@ -622,7 +623,7 @@ $('#fTime').addEventListener('change',e=>{F.time=e.target.value;renderFeed()});
 $('#feed').addEventListener('click',e=>{const r=e.target.closest('[data-r]'),h=e.target.closest('[data-h]');
 if(r)openSheet(r.dataset.r);if(h){const m=h.dataset.h;S.saved=S.saved.includes(m)?S.saved.filter(x=>x!==m):[...S.saved,m];save();renderFeed()}});
 $('#sheet').addEventListener('click',e=>{const t=e.target;if(t.id==='sx')$('#sheet').classList.remove('on');if(t.id==='sp')pay(t.dataset.id);
-if(t.dataset.pay)$$('[data-pay]').forEach(b=>b.setAttribute('aria-pressed',b===t))});
+const pb=t.closest&&t.closest('[data-pay]');if(pb)$$('[data-pay]').forEach(b=>b.setAttribute('aria-pressed',b===pb))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
 $('#orders').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const o=S.orders.find(x=>x.id===b.dataset.o);if(!o)return;
 const a=b.dataset.a;
