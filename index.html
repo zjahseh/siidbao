@@ -134,7 +134,8 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .hstats div{background:var(--soft);border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .hstats b{display:block;font-family:"Playfair Display SC",Georgia,serif;font-size:clamp(20px,2.2vw,26px);color:var(--red);white-space:nowrap}
 .hart{margin:0}
-.hart{background:#fbf1e1;border-radius:28px;padding:5% 6%;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.hart{padding:0 2%}
+@media(prefers-color-scheme:dark){.hart img{filter:drop-shadow(0 0 28px rgb(255 190 140/.16))}}
 .hart img{width:100%;height:auto;display:block}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:22px}
 .mi{padding:16px 0;border-bottom:1px dashed var(--line);display:grid;gap:4px}
@@ -286,7 +287,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#map">Shops near NCU</a></div>
 <div class="hstats"><div><b>40–70%</b>off the original price</div><div><b>NT$59–129</b>Surprise Bag tiers</div><div><b>20%</b>commission, only on sales</div></div>
 </div>
-<figure class="hart"><img src="logo.png" width="1000" height="718" alt="SIIDBAO logo: a treasure box holding bread and a seedling, with the tagline Rescue · Discover · Grow"></figure>
+<figure class="hart"><picture><source srcset="logo-dark.png" media="(prefers-color-scheme: dark)"><img src="logo.png" width="1000" height="718" alt="SIIDBAO logo: a treasure box holding bread and a seedling, with the tagline Rescue · Discover · Grow"></picture></figure>
 </div>
 </header>
 
