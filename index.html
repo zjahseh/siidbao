@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIIDBAO business plan</title>
-<meta name="claude:search" content="A restaurant-style landing page for SIIDBAO, a food rescue platform that matches surplus food from shops near campus with students. Visitors browse tonight's menu, reserve and pay in a working app demo, track orders, post listings as a merchant, and find shops on an illustrated campus map. It also covers the business model canvas, revenue calculator, operations, team, partners, finances and risks, in warm red and gold with an illustrated bao steamer.">
+<meta name="claude:search" content="A restaurant-style website for SIIDBAO, a food rescue platform pilot at National Central University in Taiwan. The name animates between SIID, 食, BAO, 寶 and 飽. Visitors browse tonight's menu, reserve and pay in a working app demo, post listings as a merchant, explore a real map of food shops near the campus, and try a revenue calculator, in warm red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E9%A3%9F%E5%AF%B6%E9%A3%BD&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700;900&family=Karla:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a warm restaurant-style landing page for a food rescue startup, shown to a teacher
@@ -147,8 +149,6 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .demoBand .lead{color:#fff;opacity:.92}
 .mapg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
 .mapbox{background:var(--card);border:1.5px solid var(--line);border-radius:24px;overflow:hidden}
-.mapbox svg{display:block;width:100%;height:auto}
-.mapbox svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font:700 15px Karla,sans-serif;fill:var(--ink)}
 .pin{cursor:pointer}
 .pin:focus{outline:none}
 .pin:focus-visible circle{stroke:#ca8a04;stroke-width:4px}
@@ -165,6 +165,34 @@ a.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:1020px){.makers{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.hgrid,.mapg{grid-template-columns:minmax(0,1fr)}.hart{order:-1;max-width:520px;margin:0 auto}.menu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.makers{grid-template-columns:minmax(0,1fr)}.hstats{grid-template-columns:minmax(0,1fr)}}
+/* animated name */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nm{display:inline-flex;gap:.1em;align-items:center}
+.sl{display:inline-grid;justify-items:center;align-items:center}
+.sl>i{grid-area:1/1;font-style:normal;opacity:0;transform:translateY(.22em) scale(.92);filter:blur(5px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.sl>i.on{opacity:1;transform:none;filter:none}
+.zh{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:900}
+.hero .word .zh{font-size:.92em}
+nav.top .brand{display:inline-flex;align-items:center;min-height:40px;font-family:"Playfair Display SC",Georgia,serif;font-size:22px;font-weight:900}
+.cap{font-size:18px;font-weight:600;color:var(--red);min-height:1.6em;margin:8px 0 2px}
+.fname{font-family:"Playfair Display SC",Georgia,serif;font-size:36px;font-weight:900;margin:0 0 8px;color:#ff8a6e}
+@media(prefers-reduced-motion:reduce){.sl>i{transform:none;filter:none;transition:opacity .4s}}
+/* real map */
+.mapg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.mapbox{background:var(--card);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;min-height:540px}
+#lmap{height:540px;width:100%}
+.slist{max-height:540px;overflow-y:auto;padding-right:4px}
+.shops li{grid-template-columns:14px minmax(0,1fr) auto}
+.dot{width:14px;height:14px;border-radius:50%}
+.leaflet-popup-content{font:15px/1.45 Karla,"Noto Sans TC",sans-serif;color:#2a1210}
+.leaflet-popup-content b{font-size:17px}
+.mapfail{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--mute)}
+.rev{display:grid;gap:8px}
+.rev>div{display:grid;grid-template-columns:5.5em 12em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.ringc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Playfair Display SC",Georgia,serif;font-weight:900;font-size:clamp(18px,3vw,24px);color:var(--green);text-align:center;line-height:1.1}
+@media(max-width:860px){.mapg{grid-template-columns:minmax(0,1fr)}#lmap,.mapbox{height:420px;min-height:420px}.slist{max-height:360px}.rev>div{grid-template-columns:5.5em minmax(0,1fr)}.rev>div .meta{grid-column:1/-1}}
 /* sections */
 .alt{background:var(--soft)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
@@ -237,19 +265,19 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 </head>
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap">
-<a class="brand" href="#top">SIIDBAO</a>
-<a href="#menu">Tonight's menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#story">Our story</a><a href="#summary">Summary</a><a href="#opportunity">Opportunity</a><a href="#model">Business model</a><a href="#how">How it works</a><a href="#revenue">Revenue</a><a href="#marketing">Marketing</a><a href="#channels">Channels</a><a href="#operations">Operations</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#integration">Integration</a><a href="#finance">Finance</a><a href="#risk">Risks</a>
+<a class="brand" href="#top" aria-label="SIIDBAO home"><span class="nm sm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></a>
+<a href="#menu">Tonight's menu</a><a href="#reserve">Reserve</a><a href="#map">Map</a><a href="#how">How it works</a><a href="#model">Business model</a><a href="#revenue">Revenue</a><a href="#plan">Roadmap</a><a href="#team">Team</a><a href="#risk">Risks</a>
 </div></nav>
 
 <header class="hero band" id="top">
 <div class="wrap hgrid">
 <div>
-<h1 class="word">SIIDBAO</h1>
+<h1 class="word"><span class="visually-hidden">SIIDBAO</span><span class="nm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></h1>
+<p class="cap" id="cap" aria-live="off">Siidbao comes from the Hakka 食飽: to have eaten well.</p>
 <p class="tag">Discover food. Treasure every bite.</p>
-<p class="lead">Good food from the bakeries, bento shops and cafés around campus that would otherwise go unsold, at 40–70% off and ready to pick up tonight.</p>
-<div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#summary">Read the business plan</a></div>
-<div class="hstats"><div><b>40–70%</b>off the original price</div><div><b>NT$59–129</b>Surprise Bag tiers</div><div><b>Same day</b>reserve online, pick up in store</div></div>
-<div class="greet2"><b>食飽吂?</b><span>“Have you eaten?” A Hakka greeting, and where our name begins.</span></div>
+<p class="lead">Unsold food from the shops around National Central University, 40–70% off, reserved online and picked up tonight.</p>
+<div class="cta"><a class="btn" href="#menu">See tonight's menu</a><a class="btn ghost" href="#map">Shops near NCU</a></div>
+<div class="hstats"><div><b>40–70%</b>off the original price</div><div><b>NT$59–129</b>Surprise Bag tiers</div><div><b>20%</b>commission, only on sales</div></div>
 </div>
 <figure class="hart"><svg viewBox="0 0 600 540" role="img" aria-label="Illustration: baos in a bamboo steamer with bread, a bento box and coffee">
 <defs>
@@ -317,7 +345,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <section class="band alt" id="menu">
 <div class="wrap">
 <h2>Tonight's menu</h2>
-<p class="lead">Every dish here is live from the app below. Reserve one and follow it through to pickup.</p>
+<p class="lead">Live from the app below. Reserve a dish and follow it all the way to pickup.</p>
 <div class="menu" id="menuGrid"></div>
 </div>
 </section>
@@ -325,7 +353,7 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <section class="band demoBand" id="reserve">
 <div class="wrap">
 <h2>Reserve, pay, pick up</h2>
-<p class="lead" style="margin-bottom:22px">Try the whole flow: filter in the phone, reserve and pay, then play the merchant in the order tracker.</p>
+<p class="lead" style="margin-bottom:22px">Filter in the phone, reserve and pay, then play the merchant in the tracker. The merchant portal checks every pricing and food safety rule.</p>
 <div class="demo" id="demo">
 <div class="phone"><div class="screenwrap"><div class="screen">
 <div class="sbar"><span id="clock">17:42</span><span>SIIDBAO · campus</span></div>
@@ -399,130 +427,69 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 </section>
 
 <section class="band" id="map">
-<div class="wrap mapg">
-<div>
-<h2>Find us around campus</h2>
-<p class="lead">The pilot stays within a 1 km walk of campus, so food never needs delivery. Tap a shop to see what it has tonight.</p>
-<ol class="shops" id="shopList"></ol>
-</div>
-<div class="mapbox"><svg id="mapSvg" viewBox="0 0 520 440" role="img" aria-label="Map of pilot shops within 1 km of campus"></svg></div>
-</div>
-</section>
-
-<section class="band" id="story" style="border-top:1px solid var(--line)">
-<div class="wrap story">
-<div>
-<h2>It all begins with a simple question: “Have you eaten?”</h2>
-<p>In Hakka culture, one of the most familiar greetings is “食飽吂?”. More than a question about food, it expresses warmth, care and human connection: a wish for others to be well fed and cared for.</p>
-<p>The name comes from the Taiwanese Hakka expression “食飽”, “to have eaten well”. Beyond its literal meaning, SIIDBAO brings together three ideas: fullness, discovery and sustainability.</p>
-<p>Food carries stories, memories, effort and care. Its value should not be decided only by its price, appearance or remaining shelf life. Every meal is a chance to discover something; every act of food rescue is a seed planted for a more sustainable future.</p>
-<div class="g2" style="margin-top:18px">
-<div class="box"><h3>Vision</h3><p style="margin:0">A food discovery and matching platform built around food rescue, where good food is valued, everyday dining becomes more rewarding, and each purchase can create a positive impact.</p></div>
-<div class="box"><h3>Mission</h3><p style="margin:0">Connect food businesses and consumers through technology, reducing the mismatch between surplus food and demand, so businesses recover value and less food is wasted.</p></div>
-</div>
-</div>
-<div style="display:grid;gap:14px">
-<div class="box"><div class="gl"><span class="glyph">食</span><div><h3>SIID: food, care and new beginnings</h3><p style="margin:0">The Hakka word for “eat”, and an echo of the English “seed”: every small act of reducing waste can grow into lasting change.</p></div></div></div>
-<div class="box"><div class="gl"><span class="glyph">飽<br>寶</span><div><h3>BAO: fullness and hidden treasure</h3><p style="margin:0">飽 is the joy of having enough to eat. 寶 is the hidden value of food waiting to be found: a quiet bakery, an unfamiliar restaurant, good food near the end of its selling time.</p></div></div></div>
-<div class="g3 val">
-<div class="box"><h3>Rescue</h3><p style="margin:0;font-size:15px">Value every bite. Safe surplus food deserves to be enjoyed, not discarded.</p></div>
-<div class="box"><h3>Discover</h3><p style="margin:0;font-size:15px">Find more than food: new flavours, places and the stories of local shops.</p></div>
-<div class="box"><h3>Grow</h3><p style="margin:0;font-size:15px">Create lasting value. Small choices add up to real change.</p></div>
-</div>
-</div>
-</div>
-<div class="wrap" style="margin-top:40px">
-<h2 style="font-size:clamp(28px,3.4vw,38px)">Meet the makers</h2>
-<p class="lead">Every SIIDBAO listing comes from an independent shop with a story worth discovering. Shop profiles are sample data for the pilot.</p>
-<div class="makers" id="makers"></div>
-</div>
-</section>
-
-<section class="band alt" id="summary">
-<div class="wrap g2">
-<div>
-<h2>Valuable food is not reaching the people who want it</h2>
-<p class="lead">SIIDBAO is a digital food discovery and matching platform that combines food rescue, personalised recommendations and local food exploration, to reduce waste while creating value for businesses and consumers.</p>
-<p>Shops face fluctuating demand and short shelf lives, so safe food goes unsold, costing revenue and disposal fees. Students and young professionals want affordable, varied meals but can't find the right deal at the right place and time.</p>
-<p>We start in one university neighbourhood: small merchant partnerships, online reservations, in-store pickup and a transaction commission, measured before we expand.</p>
-</div>
-<div style="display:grid;gap:14px;align-content:start">
-<div class="g2">
-<div class="box"><h3>For businesses</h3><p style="margin:0">Unsold food means lost revenue, disposal costs and wasted resources. Discounts don't always reach buyers in time, and small shops lack tools to manage surplus.</p></div>
-<div class="box"><h3>For consumers</h3><p style="margin:0">Offers are scattered across shops and platforms. Diet, pickup time and food safety information all shape whether they buy.</p></div>
-</div>
-<div class="box"><h3>Our solution, in three parts</h3>
-<ul class="clean"><li><b>Food rescue:</b> safe, edible surplus reaches consumers before it becomes waste.</li><li><b>Personalised discovery:</b> offers and local shops matched to budget, diet, location and interests.</li><li><b>Convenient access:</b> simple reservation and pickup, with little extra work for merchants.</li></ul></div>
-<div class="sdg"><span style="font-family:'Playfair Display SC';font-size:30px">12</span>Aligned with UN SDG 12: Responsible consumption and production</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="opportunity">
 <div class="wrap">
-<h2>Value for three stakeholders at once</h2>
-<p class="lead">The opportunity lies in connecting two needs that already exist: shops that want to cut losses on surplus food, and consumers who want affordable, convenient and varied meals.</p>
-<div class="g3" style="margin-top:18px">
-<div class="box"><div class="big">40–70%</div><h3>Consumers: more value in every meal</h3><p style="margin:0">Good food at a discount, matched to budget, diet, location and pickup time, plus the fun of discovering new local shops and cuisines.</p></div>
-<div class="box"><div class="big" style="color:var(--green)">+ revenue</div><h3>Businesses: surplus into opportunity</h3><p style="margin:0">An extra channel to reach customers and recover value from unsold food. Over time, transaction data helps with inventory decisions.</p></div>
-<div class="box"><div class="big" style="color:#bf8b2e">SDG 12</div><h3>Society: better use of food</h3><p style="margin:0">Better matching of food and demand reduces avoidable waste and encourages more responsible consumption.</p></div>
+<h2>The pilot zone: a 1 km walk from NCU</h2>
+<p class="lead">Real food shops around National Central University, from OpenStreetMap. These are the shops we plan to visit first; none is a SIIDBAO partner yet.</p>
+<div class="chips" id="mapChips" style="margin-top:14px"></div>
+<div class="mapg">
+<div class="mapbox"><div id="lmap" role="region" aria-label="Map of food shops near National Central University"></div></div>
+<div class="slist"><div class="meta" id="mapCount" style="margin-bottom:8px"></div><ol class="shops" id="shopList"></ol></div>
 </div>
 </div>
 </section>
 
-<section class="band alt" id="model">
+<section class="band alt" id="how">
 <div class="wrap">
-<h2>A two-sided local marketplace that earns only when food is sold</h2>
-<p class="lead">Merchants supply surplus food, consumers supply demand, and the platform takes a share of every completed order. Every function serves one goal: enough density in one neighbourhood that both sides keep coming back without paid incentives.</p>
-<div class="bmc" style="margin-top:18px">
-<div class="box" style="grid-area:kp"><h3>Key partnerships</h3><ul><li>Local merchants</li><li>University student affairs and sustainability offices</li><li>Payment providers</li><li>Food banks</li><li>Tree-planting partner</li><li>Insurance provider</li><li>U-start program</li></ul></div>
-<div class="box" style="grid-area:ka"><h3>Key activities</h3><ul><li>Merchant acquisition and onboarding</li><li>Food safety control</li><li>Platform development</li><li>Campus marketing</li><li>Customer service and data analysis</li></ul></div>
-<div class="box" style="grid-area:kr"><h3>Key resources</h3><ul><li>Platform and matching logic</li><li>Verified merchant network</li><li>Transaction and food-waste data</li><li>Brand story</li><li>Campus ambassadors</li></ul></div>
-<div class="box" style="grid-area:vp;border-color:var(--red)"><h3>Value propositions</h3><p><b>Consumers:</b> good food at 40% to 70% off, matched to budget, diet, location and pickup time, plus discovering new shops.</p><p><b>Merchants:</b> recovered revenue, lower disposal costs, new customers who may return at full price.</p><p style="margin:0"><b>Society:</b> less avoidable food waste (SDG 12).</p></div>
-<div class="box" style="grid-area:cr"><h3>Customer relationships</h3><ul><li>Self-service ordering</li><li>Personalised pickup alerts</li><li>Ratings and merchant stories</li><li>“Seed” rewards that grow into tree-planting milestones</li><li>Hands-on merchant onboarding</li></ul></div>
-<div class="box" style="grid-area:ch"><h3>Channels</h3><ul><li>Mobile web app and LINE Official Account</li><li>In-store pickup</li><li>Campus events and student social media</li><li>Door-to-door merchant visits</li></ul></div>
-<div class="box" style="grid-area:cs"><h3>Customer segments</h3><p><b>Consumers:</b> university students and young professionals near campus, price-sensitive and open to new food.</p><p style="margin:0"><b>Merchants:</b> independent bakeries, bento shops, cafés and small restaurants within walking distance that regularly end the day with unsold food.</p></div>
-<div class="box" style="grid-area:co"><h3>Cost structure</h3><p style="margin:0">Software and platform development, marketing, cloud services, payment processing, food safety and insurance, administration.</p></div>
-<div class="box" style="grid-area:rv"><h3>Revenue streams</h3><p style="margin:0"><b>Pilot:</b> commission per completed order. <b>Growth:</b> featured listings. <b>Later:</b> data dashboard subscription and sustainability reports.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="how">
-<div class="wrap">
-<h2>One order passes through six steps, each with an owner</h2>
-<p class="lead">Prepaid reservations fix a known weakness of surplus apps: when leftovers are posted only at closing time, buyers see them too late. Tasteme in Taiwan uses a similar pre-order queue.</p>
+<h2>One order, six steps</h2>
+<p class="lead">Prepayment means merchants know demand before closing, and consumers see food before it's too late.</p>
 <div class="flow" id="flow" style="margin-top:18px"></div>
+</div>
+</section>
+
+<section class="band" id="model">
+<div class="wrap">
+<h2>A two-sided marketplace that earns only when food is sold</h2>
+<div class="g3" style="margin-top:18px">
+<div class="box"><div class="big">Students</div><h3>Get good food for less</h3><p style="margin:0">Matched to budget, diet, distance and pickup time, with new local shops to discover.</p></div>
+<div class="box"><div class="big" style="color:var(--green)">Shops</div><h3>Turn surplus into revenue</h3><p style="margin:0">Free sign-up, 15-minute setup, no annual fee. Less waste, fewer disposal costs, new regulars.</p></div>
+<div class="box"><div class="big" style="color:var(--gold)">SDG 12</div><h3>Waste less food</h3><p style="margin:0">Leftovers that still don't sell go to a partner food bank. Seed points turn meals saved into trees planted.</p></div>
+</div>
+<div class="g2" style="margin-top:28px;align-items:center">
+<div>
+<h3 style="font-size:24px;margin-bottom:10px">How SIIDBAO makes money</h3>
+<div class="rev">
+<div><span class="pill p-Mer">Pilot</span><b>20% commission</b><span class="meta">on each completed order, below Too Good To Go's 25% in the UK</span></div>
+<div><span class="pill p-Ops">Growth</span><b>Featured listings</b><span class="meta">paid placement in results and slow-hour alerts</span></div>
+<div><span class="pill p-Tech">Later</span><b>Data dashboard</b><span class="meta">monthly surplus and sell-through reports for merchants</span></div>
+<div><span class="pill p-Tech">Later</span><b>Sustainability reports</b><span class="meta">verified meals-saved figures for chains and brands</span></div>
+</div>
+<h3 style="font-size:24px;margin:22px 0 10px">Price rules</h3>
+<ul class="clean">
+<li><b>Surprise Bag:</b> NT$59, 89 or 129, with contents worth at least twice the price.</li>
+<li><b>Named item:</b> at most 60% of the original price.</li>
+<li><b>Labels on every listing:</b> vegetarian or not, allergens, best-by time. Contents that don't match get an automatic refund.</li>
+</ul>
+</div>
+<div>
+<div class="ring" id="ring">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--green)" stroke-width=".7" stroke-dasharray="2.2 1.6" opacity=".8"/><defs><path id="ah" d="M-2.6-2.6L2.6 0-2.6 2.6z" fill="var(--green)"/></defs><use href="#ah" transform="translate(75.46 24.54) rotate(45)"/><use href="#ah" transform="translate(75.46 75.46) rotate(135)"/><use href="#ah" transform="translate(24.54 75.46) rotate(225)"/><use href="#ah" transform="translate(24.54 24.54) rotate(315)"/></svg>
+<div class="tok" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)"></div>
+<div class="node" style="left:50%;top:14%">More shops near campus</div>
+<div class="node" style="left:86%;top:50%;width:34%">More choice, more orders</div>
+<div class="node" style="left:50%;top:86%">Higher sell-through, shops list daily</div>
+<div class="node" style="left:14%;top:50%;width:34%">More data, better matching</div>
+<div class="ringc">The density<br>flywheel</div>
+</div>
+<p class="meta" style="text-align:center;margin:10px auto 0">Every function focuses on one neighbourhood first, then copies the playbook to a second campus.</p>
+</div>
+</div>
 </div>
 </section>
 
 <section class="band alt" id="revenue">
 <div class="wrap">
-<h2>Two formats, simple price rules, and a 20% commission</h2>
-<div class="g2" style="margin-top:8px">
-<div>
-<p>Surprise Bags give merchants flexibility: they pack whatever is left. Named Items give consumers certainty, which helps users with dietary needs. Labels let people filter bags by diet and allergens without knowing the exact contents, so surprise and personalised matching work together.</p>
-<div class="tbl"><table class="stack"><thead><tr><th>Rule</th><th>Surprise Bag</th><th>Named item</th></tr></thead><tbody>
-<tr><td>Merchant commits to</td><td>A food category, not specific items</td><td>A specific product and quantity</td></tr>
-<tr><td>Price</td><td>Fixed tiers: NT$59, NT$89, NT$129</td><td>Set by merchant, no more than 60% of original</td></tr>
-<tr><td>Minimum value</td><td>Contents worth at least twice the price</td><td>Original price shown beside the discount</td></tr>
-<tr><td>Required labels</td><td>Category, vegetarian or not, allergens, best-by time, portion</td><td>Product name, vegetarian or not, allergens, best-by time</td></tr>
-<tr><td>Quality guarantee</td><td>Contents don't match labels: automatic refund</td><td>Same refund rule</td></tr>
-</tbody></table></div>
-</div>
-<div>
-<div class="tbl"><table class="stack"><thead><tr><th>Revenue stream</th><th>Who pays</th><th>How it works</th><th>Stage</th></tr></thead><tbody>
-<tr><td><b>Transaction commission</b></td><td>Merchant</td><td>Proposed 20% of each completed order, deducted before payout. Free registration, no annual fee in the pilot.</td><td><span class="pill p-Mer">Pilot</span></td></tr>
-<tr><td><b>Featured listing</b></td><td>Merchant</td><td>Paid placement at the top of results or in alerts during slow hours.</td><td><span class="pill p-Ops">Growth</span></td></tr>
-<tr><td><b>Data dashboard</b></td><td>Merchant</td><td>Monthly report on surplus patterns, sell-through and production suggestions.</td><td><span class="pill p-Tech">Later</span></td></tr>
-<tr><td><b>Sustainability reporting</b></td><td>Chains and brands</td><td>Verified meals-saved and CO₂ figures for ESG disclosure.</td><td><span class="pill p-Tech">Later</span></td></tr>
-</tbody></table></div>
-<p style="margin-top:12px">The 20% rate sits below Too Good To Go's 25% for higher-priced bags in the UK, with no annual fee: a deliberate choice to win early merchants, to be tested in the pilot.</p>
-</div>
-</div>
-
-<h3 style="margin-top:36px;font-size:28px">Pilot revenue calculator</h3>
-<p class="meta">Move the sliders to see monthly orders, revenue and impact. The income lines apply the cost structure from Section 5.</p>
+<h2>Pilot revenue calculator</h2>
+<p class="lead">Move the sliders. The income lines use the cost structure from our financial plan.</p>
 <div class="calc" style="margin-top:14px">
 <div class="box">
 <div class="sl"><div><span>Active merchants</span><output id="oM"></output></div><input type="range" id="cM" min="5" max="100" value="20"></div>
@@ -541,125 +508,31 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 </div>
 </section>
 
-<section class="band" id="marketing">
+<section class="band" id="plan">
 <div class="wrap">
-<h2>Discounts win the first order; habits keep users</h2>
-<p class="lead">SIIDBAO stands for food from independent local shops and the experience of discovering them: “Discover food. Treasure every bite.”</p>
+<h2>Start small, grow by density</h2>
 <div class="g3" style="margin-top:18px">
-<div class="box"><h3>Consumer acquisition</h3><ul class="clean">
-<li><b>Campus ambassadors:</b> 10 to 15 students from different departments and clubs, with referral codes.</li>
-<li><b>Launch week:</b> a “Have you eaten?” campaign at dining halls and dorms; first order at NT$39.</li>
-<li><b>Content:</b> short videos on Instagram, Threads and Dcard telling each partner shop's story.</li>
-<li><b>Referrals:</b> both sides get Seed points on the new user's first pickup.</li></ul></div>
-<div class="box"><h3>Merchant acquisition</h3><ul class="clean">
-<li>Door-to-door visits within 1 km of campus, starting with bakeries and bento shops with predictable surplus.</li>
-<li>A pitch built on numbers: what the shop throws away each week, and how much SIIDBAO can turn back into revenue.</li>
-<li>Free registration, 15-minute setup, and a QR stand for the counter.</li></ul></div>
-<div class="box" style="background:var(--green);color:#fff;border-color:var(--green)"><h3 style="color:#fff">Retention: the Seed system</h3><p>Saved-shop alerts, weekly “new shop” highlights, and Seed points. Every meal saved adds to a personal and a campus-wide counter.</p><p style="margin:0">When the campus reaches a milestone, SIIDBAO and its tree-planting partner plant a tree in the community's name, which makes the GROW value visible. Try it in the demo above.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="channels">
-<div class="wrap">
-<h2>Start with the channels students already use</h2>
-<p class="lead">Add channels only when volume justifies them.</p>
-<div class="g3" style="margin-top:18px">
-<div class="stage s1"><h3>Pilot</h3><ul><li><b>Mobile web app (PWA):</b> browse, reserve, pay, order codes; no app store download</li><li><b>LINE Official Account:</b> alerts, reminders, customer service</li><li><b>In-store pickup:</b> zero logistics cost, brings people into the shop</li><li><b>Campus events and student media:</b> awareness and first trials</li></ul></div>
-<div class="stage s2"><h3>Growth</h3><ul><li><b>Native iOS / Android app:</b> better notifications and loyalty features once weekly users justify the cost</li><li><b>Featured listings</b> for merchants</li></ul></div>
-<div class="stage s3"><h3>Later</h3><ul><li><b>Shared pickup points / mobile pickup:</b> collection points near dorms, or a partner food truck for shops far from where students live</li><li><b>Convenience store chains</b> as a wider supply</li></ul></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="operations">
-<div class="wrap g2">
-<div>
-<h2>Food safety is built into every listing</h2>
-<p><b>Merchant onboarding.</b> Before going live: business registration, a site visit, review of food categories, and agreement to SIIDBAO's food safety rules. The operations lead sets up the first listings with the merchant.</p>
-<p><b>Leftover handling.</b> Food still unsold after the pickup window can go to a partner food bank or community fridge, so the commitment to reducing waste doesn't end with a failed sale.</p>
-<p><b>Customer service.</b> A LINE-based support channel answers the same evening. Clear policies cover refunds, no-shows (prepaid orders are not refunded after the window closes) and merchant cancellations.</p>
-</div>
-<div class="box">
-<h3>The listing rules</h3>
-<ul class="clean">
-<li>Only food within its use-by or best-before date, sold the same day.</li>
-<li>High-risk categories excluded in the pilot: raw seafood, sushi, and dairy desserts needing constant refrigeration. Try posting one in the merchant portal.</li>
-<li>Every listing shows allergens and a “best consumed by” note.</li>
-<li>Quality reports trigger an automatic refund and a merchant review; repeated issues mean suspension.</li>
-</ul>
-<h3 style="margin-top:16px">Weekly metrics (live from the demo)</h3>
-<div class="kpis" id="opsK2"></div>
+<div class="stage s1"><h3>Pilot · NCU</h3><ul><li>Mobile web app + LINE Official Account</li><li>In-store pickup, no delivery</li><li>10–15 campus ambassadors, “Have you eaten?” launch week, first order NT$39</li><li>Door-to-door sign-up of shops within 1 km</li></ul></div>
+<div class="stage s2"><h3>Growth</h3><ul><li>Native iOS / Android app</li><li>Featured listings</li><li>Part-time developer; merchant success associate past 50 shops</li></ul></div>
+<div class="stage s3"><h3>Later</h3><ul><li>Second campus with a local city lead</li><li>Pickup points near dorms</li><li>Data dashboards and sustainability reports</li></ul></div>
 </div>
 </div>
 </section>
 
 <section class="band alt" id="team">
 <div class="wrap">
-<h2>A lean founding team, one owner per function</h2>
-<p class="lead">Four founders, matching U-start's minimum of three members. Each owns one area and its KPIs.</p>
+<h2>Four founders, one function each</h2>
 <div class="g4" style="margin-top:18px" id="roles"></div>
 <div class="g2" style="margin-top:16px">
-<div class="box"><h3>Extended team</h3><p style="margin:0">Part-time campus ambassadors paid through referral rewards and performance bonuses. An advisory group: a faculty mentor, a food safety specialist and an experienced restaurant owner.</p></div>
-<div class="box"><h3>Hiring plan</h3><p style="margin:0">Add people only when a function becomes a bottleneck: a part-time developer once the native app is built, a merchant success associate past 50 shops, and a local city lead for a second campus.</p></div>
+<div class="box"><h3>Key partners</h3><div class="tags"><span>Local shops</span><span>NCU student affairs</span><span>NCU sustainability office</span><span>LINE Pay · JKOPay</span><span>Food banks · community fridges</span><span>Tree-planting NGO</span><span>Insurance provider</span><span>U-start incubator</span></div></div>
+<div class="box"><h3>Funding: U-start</h3><p style="margin:0">Ministry of Education grant for student teams: NT$300,000 in stage one, up to NT$1,000,000 more in stage two (NT$1.5M maximum). Non-repayable, no equity given up. We apply as a Social Enterprise.</p></div>
 </div>
 </div>
 </section>
 
-<section class="band" id="partners">
+<section class="band" id="risk">
 <div class="wrap">
-<h2>Every partnership is a clear exchange of value</h2>
-<div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Partner</th><th>What SIIDBAO gains</th><th>What the partner gains</th></tr></thead><tbody id="ptab"></tbody></table></div>
-</div>
-</section>
-
-<section class="band alt" id="integration">
-<div class="wrap">
-<h2>The functions only work if they move together</h2>
-<div class="g2" style="margin-top:14px;align-items:center">
-<div class="tbl"><table class="stack"><thead><tr><th>Value promise</th><th>Marketing</th><th>Operations</th><th>Product / tech</th><th>Partnerships</th></tr></thead><tbody id="itab"></tbody></table></div>
-<div>
-<div class="ring" id="ring">
-<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--green)" stroke-width=".7" stroke-dasharray="2.2 1.6" opacity=".8"/><defs><path id="ah" d="M-2.6-2.6L2.6 0-2.6 2.6z" fill="var(--green)"/></defs><use href="#ah" transform="translate(75.46 24.54) rotate(45)"/><use href="#ah" transform="translate(75.46 75.46) rotate(135)"/><use href="#ah" transform="translate(24.54 75.46) rotate(225)"/><use href="#ah" transform="translate(24.54 24.54) rotate(315)"/></svg>
-<div class="node" style="left:50%;top:14%">More merchants near campus</div>
-<div class="node" style="left:86%;top:50%;width:34%">More choice, more orders</div>
-<div class="node" style="left:50%;top:86%">Higher sell-through, merchants list daily</div>
-<div class="node" style="left:14%;top:50%;width:34%">More data, better matching</div>
-<div class="tok" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)"></div>
-<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Playfair Display SC';font-weight:800;font-size:clamp(18px,3vw,24px);color:var(--green);text-align:center;line-height:1.1">The density<br>flywheel</div>
-</div>
-<p style="margin-top:14px">Every function concentrates on one neighbourhood first. Expanding to a second campus depends on the pilot milestones.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="finance">
-<div class="wrap g2">
-<div>
-<h2>Funded by U-start, with a projected 26.4% net margin</h2>
-<p class="lead">Non-repayable government grants, no equity dilution, plus mentoring and incubation.</p>
-<div class="tbl"><table class="stack"><thead><tr><th>Item</th><th>U-start Entrepreneurship Program</th></tr></thead><tbody>
-<tr><td>Organiser</td><td>Youth Development Administration, Ministry of Education, Taiwan</td></tr>
-<tr><td>Eligible</td><td>University students and graduates of the past five academic years</td></tr>
-<tr><td>Team</td><td>At least three members; at least two-thirds eligible students or graduates</td></tr>
-<tr><td>First stage</td><td>NT$300,000 in university support</td></tr>
-<tr><td>Second stage</td><td>Up to NT$1,000,000 for outstanding teams</td></tr>
-<tr><td>Maximum total</td><td>NT$1,500,000</td></tr>
-<tr><td>Support</td><td>Business mentoring, incubation facilities, model validation, consulting</td></tr>
-<tr><td>Our category</td><td>Social Enterprise (also: Manufacturing Technology, Innovative Services, Cultural and Creative Education)</td></tr>
-</tbody></table></div>
-</div>
-<div class="box">
-<h3>Projected income statement, % of revenue</h3>
-<div id="isPct"></div>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="risk">
-<div class="wrap">
-<h2>Four high risks, each with a plan</h2>
+<h2>Main risks and how we handle them</h2>
 <div class="chips" id="rchips"></div>
 <div class="risk" id="rlist"></div>
 </div>
@@ -668,22 +541,24 @@ footer a{color:#ffc53d;overflow-wrap:anywhere}
 <footer class="band">
 <div class="wrap g2">
 <div>
-<p style="font-family:'Playfair Display SC';font-size:34px;font-weight:800;margin:0;color:#ff8a6e">SIIDBAO</p>
-<p>Discover food. Treasure every bite. Because a better future can begin with something as simple as asking “Have you eaten?”</p>
-<p style="opacity:.75">Business plan project. The app on this page is a working prototype with sample data.</p>
+<p class="fname"><span class="nm sm" aria-hidden="true"><span class="sl"><i data-on="0">SIID</i><i data-on="123" class="zh">食</i></span><span class="sl"><i data-on="01">BAO</i><i data-on="2" class="zh">寶</i><i data-on="3" class="zh">飽</i></span></span></p>
+<p>Discover food. Treasure every bite. A better future can begin with asking “Have you eaten?”</p>
+<p style="opacity:.75">Business plan project. Shops and listings in the app demo are sample data; the map shows real shops, none of which are partners yet.</p>
 </div>
 <div>
 <b>Sources</b>
 <ul class="clean" style="margin-top:6px">
-<li>Too Good To Go, “Profit from your surplus”: free sign-up, annual fee plus commission per bag. <a href="https://toogoodtogo.com/en-ca/business">toogoodtogo.com/en-ca/business</a></li>
-<li>Startups.co.uk, “Why cafés should embrace zero-waste apps”: UK fee of 25% for bags over £4.40. <a href="https://startups.co.uk/?p=164264">startups.co.uk/?p=164264</a></li>
-<li>Too Good To Go, “Our impact calculation”: 2.7 kg CO₂e avoided per meal saved. <a href="https://www.toogoodtogo.com/en-gb/about-us/our-impact-calculation">toogoodtogo.com/en-gb/about-us/our-impact-calculation</a></li>
-<li>數位時代, Tasteme 預訂排隊機制與 50 元福袋定價. <a href="https://www.bnext.com.tw/article/68023/tasteme">bnext.com.tw/article/68023/tasteme</a></li>
+<li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. Shop list retrieved December 2026.</li>
+<li>Too Good To Go, “Profit from your surplus”. <a href="https://toogoodtogo.com/en-ca/business">toogoodtogo.com/en-ca/business</a></li>
+<li>Startups.co.uk: UK fee of 25% for bags over £4.40. <a href="https://startups.co.uk/?p=164264">startups.co.uk/?p=164264</a></li>
+<li>Too Good To Go, “Our impact calculation”: 2.7 kg CO₂e per meal saved. <a href="https://www.toogoodtogo.com/en-gb/about-us/our-impact-calculation">toogoodtogo.com/en-gb/about-us/our-impact-calculation</a></li>
+<li>數位時代, Tasteme 預訂排隊機制. <a href="https://www.bnext.com.tw/article/68023/tasteme">bnext.com.tw/article/68023/tasteme</a></li>
 </ul>
 </div>
 </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -771,35 +646,17 @@ const ops=()=>{const listed=S.list.reduce((a,l)=>a+l.qty,0),sold=S.list.reduce((
 const picked=S.picked0+S.orders.filter(o=>['picked','reviewed'].includes(o.status)).length;const ns=S.noshow+S.orders.filter(o=>o.status==='noshow').length;
 const act=new Set(S.list.map(l=>l.m)).size;const rep=S.orders.length>1?Math.min(100,Math.round((S.orders.length-1)/S.orders.length*100)):38;
 const k=[['Active merchants',act],['Sell-through',Math.round(sold/listed*100)+'%'],['Pickup completion',Math.round(picked/(picked+ns)*100)+'%'],['Repeat purchase',rep+'%'],['Meals saved',fmt(picked)]];
-const h=k.map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');$('#opsK').innerHTML=h;$('#opsK2').innerHTML=h};
+const h=k.map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');$('#opsK').innerHTML=h};
 
 const renderMenu=()=>{
 $('#menuGrid').innerHTML=S.list.map(l=>{const m=shop(l.m);const left=l.qty-l.sold;const off=Math.round((1-l.price/l.orig)*100);
 return `<div class="mi${left?'':' out'}"><div class="ln"><b>${esc(l.title)}</b><i></i><strong>NT$${l.price}</strong></div>
 <div class="meta">${esc(m.name)} · ${m.dist} m · pickup ${esc(l.win)} · ${l.kind==='bag'?'Surprise Bag, worth NT$'+l.orig+'+':'was NT$'+l.orig}</div>
 <div class="ft"><span class="meta">${l.veg?'Vegetarian':'Contains meat'} · ${esc(l.all.join(', ')||'no allergens listed')} · <b style="color:var(--red)">−${off}%</b></span>${left?`<button class="btn" data-mr="${esc(l.id)}">Reserve · ${left} left</button>`:'<span class="meta"><b>Sold out</b></span>'}</div></div>`}).join('')};
-const renderMap=()=>{const cx=260,cy=220,k=0.19;
-let g=`<rect width="520" height="440" fill="var(--soft)"/>
-<path d="M0 150H520M0 300H520M150 0V440M380 0V440" stroke="var(--card)" stroke-width="14"/>
-<path d="M0 60Q140 90 260 40T520 70" stroke="#93c5fd" stroke-width="16" fill="none" opacity=".55"/>
-<ellipse cx="430" cy="370" rx="60" ry="38" fill="#86efac" opacity=".6"/>
-<circle cx="${cx}" cy="${cy}" r="${1000*k}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
-<circle cx="${cx}" cy="${cy}" r="${500*k}" fill="color-mix(in srgb,var(--red) 7%,transparent)" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
-<text x="${cx+500*k*0.72}" y="${cy-500*k*0.72-6}">500 m</text><text x="${cx+1000*k*0.72+4}" y="${cy-1000*k*0.72+16}">1 km</text>
-<rect x="${cx-48}" y="${cy-30}" width="96" height="60" rx="10" fill="#ca8a04"/><text x="${cx}" y="${cy+5}" text-anchor="middle" style="fill:#fff;stroke:#ca8a04">Campus</text>`;
-SHOPS.forEach((s,i)=>{const a=s.ang*Math.PI/180,x=cx+Math.cos(a)*s.dist*k,y=cy+Math.sin(a)*s.dist*k,on=s.id===SEL;
-g+=`<g class="pin" data-pin="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><path d="M${x} ${y}c-12-14-18-22-18-30a18 18 0 0 1 36 0c0 8-6 16-18 30z" fill="${on?'var(--red)':'var(--ink)'}"/><circle cx="${x}" cy="${y-30}" r="${on?11:9}" fill="var(--card)"/><text x="${x}" y="${y-25}" text-anchor="middle" style="font-size:14px;stroke-width:0">${i+1}</text></g>`});
-$('#mapSvg').innerHTML=g;
-$('#shopList').innerHTML=SHOPS.map((s,i)=>{const n=S.list.filter(l=>l.m===s.id&&l.qty-l.sold>0).length;
-return `<li class="${s.id===SEL?'on':''}" data-pin="${s.id}"><span class="num">${i+1}</span><span><b>${esc(s.name)}</b><br><span class="meta">${esc(s.type)} · ${s.dist} m walk · ${n} listing${n===1?'':'s'} tonight</span></span>${s.id===SEL?`<button class="btn" data-only="${s.id}">Show its food</button>`:''}</li>`}).join('')};
+const renderMap=()=>{};
 const renderShopChip=()=>{$('#fShop').innerHTML=F.shop?`<span class="onlychip">Only ${esc(shop(F.shop).name)}<button data-clr="1" aria-label="Show all shops">All shops</button></span>`:''};
 const renderAll=()=>{renderFeed();renderOrders();ops();sapling();renderMenu();renderMap();renderShopChip()};
-$('#makers').innerHTML=SHOPS.map(s=>`<div class="mk"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[s.ic]}</svg><h3>${esc(s.name)}</h3><span class="meta">${esc(s.type)} · ${s.dist} m from campus</span><p style="margin:0;font-size:15px">${esc(s.story)}</p></div>`).join('');
 $('#menuGrid').addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;$('#reserve').scrollIntoView();openSheet(b.dataset.mr)});
-const pick=id=>{SEL=id;renderMap()};
-$('#map').addEventListener('click',e=>{const o=e.target.closest('[data-only]');if(o){F.shop=o.dataset.only;F.dist=1000;$('#fDist').value='1000';renderShopChip();renderFeed();$('#reserve').scrollIntoView();return}
-const t=e.target.closest('[data-pin]');if(t)pick(t.dataset.pin)});
-$('#map').addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.pin)}});
 $('#fShop').addEventListener('click',e=>{if(e.target.closest('[data-clr]')){F.shop='';renderShopChip();renderFeed()}});
 
 const selTab=p=>{$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p))};
@@ -859,7 +716,6 @@ $('#flow').innerHTML=FLOW.map(([a,b,c,d],i)=>`<div class="box"><b>${i+1}. ${a}</
 /* calculator */
 const IS=[['Operating revenue',100,'tot'],['Cost of revenue',5,''],['Gross profit',95,'tot'],['Operating costs',30,'sub'],['Software & platform development',10,'sub'],['Marketing & advertising',13,'sub'],['Cloud & server services',3,'sub'],['Food safety & insurance',3,'sub'],['Administrative expenses',3,'sub'],['Total operating expenses',62,''],['Operating income',33,'tot'],['Income tax (20%)',6.6,''],['Net income',26.4,'tot']];
 const isRows=rev=>IS.map(([n,p,c])=>`<div class="isrow ${c}"><span>${n}</span><div><div class="bar" style="width:${p}%"></div></div><span>${p}%</span><span>${rev==null?'':'NT$'+fmt(rev*p/100)}</span></div>`).join('');
-$('#isPct').innerHTML=isRows(null);
 const PRE={pilot:{cM:20,cB:6,cS:75,cP:89,cC:20,cD:26},growth:{cM:60,cB:8,cS:85,cP:95,cC:20,cD:28},tgtg:{cC:25}};
 const calc=()=>{const v=id=>+$('#'+id).value;const M=v('cM'),B=v('cB'),Sr=v('cS'),P=v('cP'),C=v('cC'),D=v('cD');
 $('#oM').textContent=M;$('#oB').textContent=B;$('#oS').textContent=Sr+'%';$('#oP').textContent='NT$'+P;$('#oC').textContent=C+'%';$('#oD').textContent=D;
@@ -875,20 +731,6 @@ $('#roles').innerHTML=[['CEO / Business development','Strategy, merchant partner
 ['Marketing & community lead','Brand, social media, ambassadors, user retention','New users, repeat purchase rate'],
 ['Operations & food safety lead','Merchant onboarding, food safety checks, customer service, leftover donations','Sell-through, pickup and complaint rates']]
 .map(([a,b,c])=>`<div class="box"><h3>${a}</h3><p style="font-size:15px">${b}</p><div class="meta"><b>KPIs:</b> ${c}</div></div>`).join('');
-$('#ptab').innerHTML=[['Local merchants','Food supply and in-store pickup points','Recovered revenue, new customers, less disposal cost'],
-['University (student affairs, sustainability office, USR)','Campus access, events and credibility','Progress on sustainability and student welfare goals'],
-['Payment providers (LINE Pay, JKOPay)','Fast, trusted checkout','Transaction volume from young users'],
-['Food banks / community fridges','A responsible outlet for food still unsold','Additional food donations'],
-['Tree-planting partner (environmental NGO)','A visible outcome for the Seed reward system','Funding and public exposure'],
-['Insurance provider','Liability coverage for food safety risks','A new small-business client segment'],
-['U-start program and incubator','Grant funding, mentoring, office space','A social enterprise case that fits its goals'],
-['Convenience store chains (future)','Wider supply and brand recognition','A channel for surplus their own discounts miss']]
-.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-$('#itab').innerHTML=[['Affordable (Rescue)','Price tiers and first-order offer','Price caps and minimum bag value at listing','Budget filter','Merchants accept 20% commission'],
-['Safe and reliable','Transparent profiles and bag labels','Verification and food safety rules','Auto-refund and ratings','Insurance coverage'],
-['Worth discovering (Discover)','Shop stories and new-shop highlights','A varied merchant mix','Personalised ranking and alerts','Independent local shops'],
-['Meaningful impact (Grow)','Seed points and campus milestones','Leftover donation process','Meals-saved tracking','Tree-planting NGO and food banks']]
-.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const RISKS=[['Food safety','食品安全風險','Foodborne illness, legal liability, reputational damage','Verify merchants, monitor expiry dates, food safety protocols, liability insurance','High'],
 ['Insufficient merchant participation','商家參與不足','Limited product availability and food supply','Free registration, simple listing, show the financial benefit of reducing waste','High'],
 ['Low consumer adoption','消費者使用率不足','Low transaction volume and revenue','Campus marketing, referral programs, introductory discounts','High'],
@@ -905,6 +747,39 @@ $('#rchips').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');
 const tick=()=>{const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 tick();setInterval(tick,30000);
 renderAll();mCheck();calc();rRender();
+/* animated name: SIID -> 食, BAO -> 寶 -> 飽 */
+const CAP=['Siidbao comes from the Hakka 食飽: to have eaten well.','SIID becomes 食: to eat, and an echo of the English “seed”.','BAO becomes 寶: the hidden treasure in good food.','BAO becomes 飽: the joy of a full belly.'];
+let ns=0;
+const nmTick=()=>{$$('.sl>i').forEach(i=>i.classList.toggle('on',i.dataset.on.includes(String(ns))));$('#cap').textContent=CAP[ns];ns=(ns+1)%4};
+nmTick();setInterval(nmTick,2300);
+
+/* real shops near NCU, from OpenStreetMap (ODbL) */
+const NCU=[24.96844,121.19155];
+const TY={b:['Bakery','#ca8a04'],c:['Café & drinks','#7c3aed'],r:['Restaurant','#dc2626'],f:['Fast food','#0f766e']};
+const SH=[['奇東麵包店','b',24.9605045,121.1900062,'中央路'],
+['小木屋鬆餅','c',24.9699622,121.1934112,'百花川松林步道'],['夏克奶茶','c',24.9650597,121.1935441,'五興路'],['路易莎咖啡','c',24.9670159,121.1906809,'中央路'],['胡思咖啡','c',24.9645339,121.1912451,'中央路216巷'],
+['山丘餐廳','r',24.960759,121.1909668,'民族路二段'],['小木屋','r',24.9671565,121.1907715,'中央路'],['熱浪島南洋蔬食茶堂','r',24.9637943,121.1917052,'中央路216巷86弄'],['歐姆萊斯','r',24.9642892,121.1907476,'中央路'],['福陞 紅油炒手','r',24.9641931,121.1904657,'中央路145巷'],['福泉豆花','r',24.9652901,121.1909283,'中央路'],['熟檸檬食肆','r',24.9644392,121.1908222,'中央路216巷'],['秘密基地','r',24.9647544,121.190944,'中央路'],['東東生鮮手工大水餃','r',24.9651315,121.1935441,'五興路'],['萊姆斯早午餐','r',24.9640076,121.1905813,'中央路'],['火靠窯Pizza','r',24.9642038,121.1929864,'五興路331巷'],['太祖魷魚羹','r',24.9642216,121.193044,'五興路331巷'],['達啵廚房','r',24.9641934,121.1906961,'中央路'],['惟客早餐店','r',24.964046,121.1905677,'中央路'],['27秀梅','r',24.9650788,121.1908682,'中央路'],['真功夫 蔥抓餅','r',24.9649057,121.1932544,'五興路331巷'],['滷味居','r',24.9643972,121.1908039,'中央路'],['白胡子牛排館','r',24.9641071,121.1905676,'中央路'],['饌食園','r',24.9652433,121.1935428,'五興路'],['京城韓式湯飯','r',24.9642449,121.1931822,'五興路331巷'],['八哥重慶酸辣粉','r',24.9637904,121.1907507,'中央路'],['一億園','r',24.965017,121.1935452,'五興路'],['一品鍋','r',24.965465,121.1936786,'五興路'],['漢林大漢堡','r',24.9645276,121.1906021,'中央路149巷'],['大中央厚切牛排','r',24.9647076,121.1907025,'中央路'],['雞排車','r',24.964927,121.1935696,'五興路'],['7餐(松果餐廳)','r',24.9656094,121.1954196,'中大路300號'],['麥味登','r',24.9653458,121.1935377,'五興路'],['馬爾波咖啡','r',24.9638284,121.1907406,'中央路'],['傻師傅湯包','r',24.9646998,121.1933577,'五興路331巷'],['麥堡堡早點','r',24.9649972,121.1908195,'中央路'],['山頂洞人','r',24.9650501,121.1936381,'五興路'],['內卡小館','r',24.9643271,121.1931162,'五興路331巷'],['韓林','r',24.9645569,121.1932753,'五興路331巷'],['健康美食館','r',24.9647964,121.1909519,'中央路'],["Daddy's美式餐廳",'r',24.9636874,121.1907647,'中央路'],['幸福小館','r',24.9649518,121.1908049,'中央路'],['香恬園','r',24.9654007,121.193671,'五興路'],['香城燒臘','r',24.9648861,121.1935238,'五興路331巷'],['饕客滷味','r',24.9651912,121.1935423,'五興路337號'],
+['麥當勞','f',24.9603533,121.1881444,'民族路雙連一段88號'],['八方雲集','f',24.964702,121.190919,'中央路226之1號'],['美味王','f',24.9652227,121.1936522,'五興路'],['漢堡王','f',24.9669442,121.1906114,'中大路300號'],['拉亞漢堡','f',24.9653923,121.19096,'中央路']]
+.map(([n,t,la,lo,st],i)=>{const R=6371000,r=Math.PI/180,dl=(la-NCU[0])*r,dg=(lo-NCU[1])*r,a=Math.sin(dl/2)**2+Math.cos(NCU[0]*r)*Math.cos(la*r)*Math.sin(dg/2)**2;return{i,n,t,la,lo,st,d:Math.round(2*R*Math.asin(Math.sqrt(a))/10)*10}}).sort((a,b)=>a.d-b.d);
+let MF='all',MAP=null;const MK={};
+const popup=s=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=s.n;const p=document.createElement('div');p.textContent=`${TY[s.t][0]} · ${s.st} · about ${s.d} m from NCU`;const q=document.createElement('div');q.style.cssText='margin-top:4px;color:#7c4a3a;font-size:13px';q.textContent='Pilot target shop. Not a SIIDBAO partner yet.';d.append(b,p,q);return d};
+if(window.L){
+MAP=L.map('lmap',{scrollWheelZoom:false}).setView([24.9655,121.1922],16);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
+L.circle(NCU,{radius:1000,color:'#dc2626',weight:2,dashArray:'6 6',fill:false}).addTo(MAP);
+L.circle(NCU,{radius:500,color:'#dc2626',weight:2,dashArray:'6 6',fillColor:'#dc2626',fillOpacity:.06}).addTo(MAP);
+L.circleMarker(NCU,{radius:11,color:'#fff',weight:3,fillColor:'#ca8a04',fillOpacity:1}).addTo(MAP).bindTooltip('National Central University 中央大學',{permanent:true,direction:'top',offset:[0,-10]});
+SH.forEach(s=>{MK[s.i]=L.circleMarker([s.la,s.lo],{radius:7,color:'#fff',weight:2,fillColor:TY[s.t][1],fillOpacity:.95}).addTo(MAP).bindPopup(popup(s))});
+}else{$('#lmap').innerHTML='<div class="mapfail">The interactive map could not load here. Open the site on GitHub Pages to see it.</div>'}
+const mapRender=()=>{const list=SH.filter(s=>MF==='all'||s.t===MF);
+$('#mapChips').innerHTML=[['all','All shops',SH.length],...Object.entries(TY).map(([k,v])=>[k,v[0],SH.filter(s=>s.t===k).length])].map(([k,l,n])=>`<button class="chip" data-mf="${k}" aria-pressed="${k===MF}">${k==='all'?'':`<span class="dot" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${TY[k][1]}"></span>`}${l} (${n})</button>`).join('');
+$('#mapCount').textContent=`${list.length} shops, nearest first. Tap one to find it on the map.`;
+$('#shopList').innerHTML=list.map(s=>`<li data-si="${s.i}"><span class="dot" style="background:${TY[s.t][1]}"></span><span><b>${esc(s.n)}</b><br><span class="meta">${TY[s.t][0]} · ${esc(s.st)}</span></span><span class="meta" style="white-space:nowrap">${s.d} m</span></li>`).join('');
+if(MAP)SH.forEach(s=>{const m=MK[s.i];const show=MF==='all'||s.t===MF;if(show&&!MAP.hasLayer(m))m.addTo(MAP);if(!show&&MAP.hasLayer(m))m.remove()})};
+$('#mapChips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){MF=b.dataset.mf;mapRender()}});
+$('#shopList').addEventListener('click',e=>{const li=e.target.closest('[data-si]');if(!li)return;$$('#shopList li').forEach(x=>x.classList.toggle('on',x===li));const s=SH.find(x=>x.i===+li.dataset.si);if(MAP){MAP.setView([s.la,s.lo],18);MK[s.i].openPopup();$('#lmap').scrollIntoView({block:'nearest'})}});
+mapRender();
+
 }
 </script>
 </body>
