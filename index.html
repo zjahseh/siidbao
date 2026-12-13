@@ -89,7 +89,7 @@ nav.top .brand{font-family:"Playfair Display SC";font-size:20px;font-weight:800;
 .sheet.on{display:grid}
 .screenwrap{position:relative;border-radius:32px;overflow:hidden}
 .paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.code{font-family:"Playfair Display SC";font-size:40px;letter-spacing:.06em;color:var(--red);text-align:center;line-height:1}
+.code{font-family:"SF Pro Rounded",ui-rounded,"Karla",system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:.18em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);text-align:center;line-height:1;padding:14px 0 14px .18em;margin:0 auto;width:min(100%,240px);border-radius:20px;background:linear-gradient(160deg,var(--gl-top),var(--gl-bg) 45%);border:1px solid var(--gl-bd);box-shadow:inset 0 1px 0 var(--gl-hi),0 8px 24px var(--gl-sh)}
 /* panel */
 .panel{background:var(--bg);color:var(--ink);border-radius:28px;padding:18px;display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -290,6 +290,10 @@ a.btn:active,.btn:active,.chip:active{transform:scale(.96)}
 nav.top{background:color-mix(in srgb,var(--redd) 62%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 -1px 0 rgb(255 255 255/.18),0 8px 24px rgb(0 0 0/.18)}
 nav.top a:hover{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.35)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.box,.hstats div,.mapbox,.chip,.sheet,.shops li{background:var(--card)}nav.top{background:var(--redd)}}
+a.btn,.btn,.chip,nav.top a{position:relative;overflow:hidden;--mx:50%;--my:0%}
+a.btn::before,.btn::before,.chip::before,nav.top a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(80px 60px at var(--mx) var(--my),rgb(255 255 255/.45),transparent 70%)}
+a.btn:hover::before,.btn:hover::before,.chip:hover::before,nav.top a:hover::before,a.btn:active::before,.btn:active::before,.chip:active::before{opacity:1}
+@media(prefers-reduced-motion:reduce){a.btn,.btn,.chip{transition:none}a.btn:active,.btn:active,.chip:active{transform:none}}
 /* demo partners on the map */
 .shops li.pt{border-color:color-mix(in srgb,var(--green) 70%,transparent)}
 .ptag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--green);color:#fff;vertical-align:2px}
@@ -336,7 +340,7 @@ nav.top a:hover{background:rgb(255 255 255/.18);box-shadow:inset 0 1px 0 rgb(255
 <div class="sbar"><span id="clock">17:42</span><span>SIIDBAO · campus</span></div>
 <div class="ahead"><h3>Rescue a meal</h3><div class="seedbox" title="Your Seed points"><svg id="sapling" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"></svg><span id="seeds">0 seeds</span></div></div>
 <div class="filters">
-<div class="range"><span>Budget</span><input type="range" id="fBudget" min="39" max="200" step="5" value="130" aria-label="Maximum price"><span id="fBudgetV" style="white-space:nowrap">≤ NT$130</span></div>
+<div class="range"><span>Budget</span><input type="range" id="fBudget" min="40" max="200" step="5" value="130" aria-label="Maximum price"><span id="fBudgetV" style="white-space:nowrap">≤ NT$130</span></div>
 <div id="fShop"></div>
 <div class="frow">
 <button class="chip" id="fVeg" aria-pressed="false">Vegetarian</button>
@@ -678,7 +682,7 @@ const SH=[['奇東麵包店','b',24.9605045,121.1900062,'中央路'],
 ['麥當勞','f',24.9603533,121.1881444,'民族路雙連一段88號'],['八方雲集','f',24.964702,121.190919,'中央路226之1號'],['美味王','f',24.9652227,121.1936522,'五興路'],['漢堡王','f',24.9669442,121.1906114,'中大路300號'],['拉亞漢堡','f',24.9653923,121.19096,'中央路']]
 .map(([n,t,la,lo,st],i)=>{const R=6371000,r=Math.PI/180,dl=(la-NCU[0])*r,dg=(lo-NCU[1])*r,a=Math.sin(dl/2)**2+Math.cos(NCU[0]*r)*Math.cos(la*r)*Math.sin(dg/2)**2;return{i,n,t,la,lo,st,d:Math.round(2*R*Math.asin(Math.sqrt(a))/10)*10}}).sort((a,b)=>a.d-b.d);
 let MF='all',MAP=null;const MK={};const PT=['小木屋鬆餅','傻師傅湯包'];SH.forEach(s=>s.p=PT.includes(s.n));SH.sort((a,b)=>(b.p-a.p)||(a.d-b.d));
-const popup=s=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=s.n;const p=document.createElement('div');p.textContent=`${TY[s.t][0]} · ${s.st} · about ${s.d} m from NCU`;const q=document.createElement('div');q.style.cssText='margin-top:4px;color:#7c4a3a;font-size:13px';q.textContent='Pilot target shop. Not a SIIDBAO partner yet.';d.append(b,p,q);return d};
+const popup=s=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=s.n;const p=document.createElement('div');p.textContent=`${TY[s.t][0]} · ${s.st} · about ${s.d} m from NCU`;const q=document.createElement('div');q.style.cssText='margin-top:4px;color:#7c4a3a;font-size:13px';q.textContent=s.p?'SIIDBAO partner':'Pilot target shop. Not a SIIDBAO partner yet.';if(s.p){q.style.color='#15803d';q.style.fontWeight='700'}d.append(b,p,q);return d};
 if(window.L){
 MAP=L.map('lmap',{scrollWheelZoom:false}).setView([24.9655,121.1922],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
@@ -695,6 +699,8 @@ if(MAP)SH.forEach(s=>{const m=MK[s.i];const show=MF==='all'||(MF==='p'?s.p:s.t==
 $('#mapChips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){MF=b.dataset.mf;mapRender()}});
 $('#shopList').addEventListener('click',e=>{const li=e.target.closest('[data-si]');if(!li)return;$$('#shopList li').forEach(x=>x.classList.toggle('on',x===li));const s=SH.find(x=>x.i===+li.dataset.si);if(MAP){MAP.setView([s.la,s.lo],18);MK[s.i].openPopup();$('#lmap').scrollIntoView({block:'nearest'})}});
 mapRender();
+/* interactive glass: light follows the pointer */
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('a.btn,.btn,.chip,nav.top a');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 
 }
 </script>
